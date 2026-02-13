@@ -94,6 +94,7 @@ There are two main types of containers: sequence and associative containers. To 
 - The program must be developed in C++ language of C++20 standard using gcc compiler;
 - The program code must be located in the src folder;
 - When writing code it is necessary to follow the Google style;
+- When writing code, use C++ idioms like RAII. The "single exit point" rule (single return), required in C projects, is not mandatory in C++ thanks to automatic resource management through destructors.
 - Make sure to use iterators;
 - Classes must be template;
 - Classes must be implemented within the `s21` namespace;

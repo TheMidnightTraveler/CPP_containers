@@ -97,6 +97,10 @@ Konteynerlar ikkita asosiy turga bo'linadi: ketma-ket va assotsiativ. Elementni 
 
 - Kod yozishda Google Stylega amal qilinishi kerak.
 
+- Kod yozishda C++ ning RAII kabi idiomalaridan foydalanish tavsiya etiladi. 
+"Funksiyadan bitta chiqish" qoidasi (single return), C loyihalarida muhim bo'lgan, 
+C++ da destruktorlar orqali resurslarning avtomatik boshqarilishi tufayli majburiy emas.
+
 - Iteratorlardan albatta foydalaning.
 
 - Sinflar albatta shablonli bo'lishi kerak.

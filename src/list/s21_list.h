@@ -1,7 +1,8 @@
 #ifndef S21_LIST_H
 #define S21_LIST_H
 
-#include "../s21_containers.h"
+#include "s21_list.tpp"
+#include <iostream>
 
 namespace s21 {
 template <typename T>

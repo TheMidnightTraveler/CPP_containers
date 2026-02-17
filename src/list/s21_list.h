@@ -1,7 +1,6 @@
 #ifndef S21_LIST_H
 #define S21_LIST_H
 
-#include "s21_list.tpp"
 #include <iostream>
 
 namespace s21 {
@@ -17,15 +16,53 @@ class list {
         };
         NODE *head;
         NODE *tail;
+        size_t size_list;
     
     public: 
+        using value_type = T;
         using size_type = std::size_t;
+        using reference = T&;
+        using const_reference = const T&;
 
-        list() : head(nullptr), tail(nullptr) {};
-        list(size_type n) : head(nullptr), tail(nullptr) {
-            for (size_type i = 0; i < n; i++) s21_push_back(T());
+        class iterator {
+            private:
+                NODE *it;
+            public:
+                iterator(NODE *node = nullptr) : it(node) {};
+                T& operator*() {return it->data;};
+                iterator& operator++() {
+                    if (it) it = it->next;
+                    return *this;
+                }
+                iterator operator++(int) {
+                    iterator temp = *this;
+                    if (it) ++(*this);
+                    return temp;
+                }
+                iterator& operator--() {
+                    if (it) it = it->prev;
+                    return *this;
+                }
+                iterator operator--(int) {
+                    iterator temp = *this;
+                    if (it) --(*this);
+                    return temp;
+                }
         };
+
+        list();
+        list(size_type n);
+        list(std::initializer_list<value_type> const &items);
+        list(const list &l);
+        list(list &&l) noexcept;
         ~list();
+
+        iterator begin();
+        iterator end();
+
+        void push_back(const_reference value);
+        size_t size();
+
 };
 }
 

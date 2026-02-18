@@ -1,5 +1,3 @@
-#include "RedBlackTree.h"
-
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree() {
   nil_ = new Node();

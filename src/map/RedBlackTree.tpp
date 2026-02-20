@@ -1,3 +1,4 @@
+#include "RedBlackTree.h"
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree() {
   nil_ = new Node();
@@ -23,7 +24,7 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
     else if (comp_(key_of_value_(current->data), key_of_value_(new_node->data)))
       current = current->right;
     else
-      return {iterator(current), false};
+      return {iterator(current, this), false};
   }
 
   new_node->parent = parent;
@@ -36,7 +37,7 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
     parent->right = new_node;
 
   fix_insert(new_node);
-  return {iterator(new_node), true};
+  return {iterator(new_node, this), true};
 };
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
@@ -127,6 +128,46 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::fix_insert(Node* n) {
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+template <typename T, bool IsConst>
+class RedBlackTree<Key, Value, KeyOfValue, Compare>::Iterator {
+ private:
+  Node* node_;
+  const RedBlackTree* tree;
+
+ public:
+  using value_type = T;
+  using reference = std::conditional_t<IsConst, const value_type&, value_type&>;
+  using pointer = std::conditional_t<IsConst, const value_type*, value_type*>;
+
+  Iterator(Node* n, const RedBlackTree* t) : node_(n), tree(t) {}
+  Iterator(const Iterator<value_type, false>& other) : node_(other.node_) {}
+
+  reference operator*() const { return node_->data; }
+  pointer operator->() const { return &node_->data; }
+
+  bool operator==(const Iterator& other) const { return node_ == other.node_; }
+  bool operator!=(const Iterator& other) const { return node_ != other.node_; }
+
+  Iterator& operator++() {
+    if (node_ == tree->nil_) return *this;
+
+    if (node_->right != tree->nil_) {
+      node_ = node_->right;
+      while (node_->left != tree->nil_) node_ = node_->left;
+    } else {
+      Node* parent = node_->parent;
+      while (parent && node_ == parent->right) {
+        node_ = parent;
+        parent = parent->parent;
+      }
+      node_ = (parent ? parent : tree->nil_);
+    }
+
+    return *this;
+  }
+};
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 auto RedBlackTree<Key, Value, KeyOfValue, Compare>::begin() -> iterator {
   Node* current = root_;
   if (current == nil_) return end();
@@ -139,4 +180,39 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::begin() -> iterator {
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 auto RedBlackTree<Key, Value, KeyOfValue, Compare>::end() -> iterator {
   return iterator(nil_, this);
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::begin() const
+    -> const_iterator {
+  Node* current = root_;
+  if (current == nil_) return end();
+
+  while (current->left != nil_) current = current->left;
+
+  return const_iterator(current, this);
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::end() const
+    -> const_iterator {
+  return const_iterator(nil_, this);
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::cbegin() const
+    -> const_iterator {
+  // Node* current = root_;
+  // if (current == nil_) return cend();
+
+  // while (current->left != nil_) current = current->left;
+
+  // return const_iterator(current, this);
+  return begin();
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::cend() const
+    -> const_iterator {
+  return const_iterator(nil_, this);
 }

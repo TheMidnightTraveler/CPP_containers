@@ -37,36 +37,11 @@ class RedBlackTree {
   void fix_insert(Node* n);
 
  public:
-  struct iterator {
-    Node* node;
-    const RedBlackTree* tree;
+  template <typename T, bool IsConst>
+  class Iterator;
 
-    iterator(Node* n = nullptr, const RedBlackTree* t = nullptr)
-        : node(n), tree(t) {}
-
-    Value& operator*() { return node->data; }
-    Value* operator->() { return &node->data; }
-    bool operator==(const iterator& other) const { return node == other.node; }
-    bool operator!=(const iterator& other) const { return node != other.node; }
-
-    iterator& operator++() {
-      if (node == tree->nil_) return *this;
-
-      if (node->right != tree->nil_) {
-        node = node->right;
-        while (node->left != tree->nil_) node = node->left;
-      } else {
-        Node* parent = node->parent;
-        while (parent && node == parent->right) {
-          node = parent;
-          parent = parent->parent;
-        }
-        node = (parent ? parent : tree->nil_);
-      }
-
-      return *this;
-    }
-  };
+  using iterator = Iterator<Value, false>;
+  using const_iterator = Iterator<Value, true>;
 
   RedBlackTree();
 
@@ -76,6 +51,12 @@ class RedBlackTree {
 
   iterator begin();
   iterator end();
+
+  const_iterator begin() const;
+  const_iterator end() const;
+
+  const_iterator cbegin() const;
+  const_iterator cend() const;
 };
 
 #include "RedBlackTree.tpp"

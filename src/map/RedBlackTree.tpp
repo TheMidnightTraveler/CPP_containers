@@ -1,5 +1,22 @@
 #include "RedBlackTree.h"
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+struct RedBlackTree<Key, Value, KeyOfValue, Compare>::Node {
+  Value data;
+  bool color;
+  Node *left, *right;
+  Node* parent;
+
+  Node() : data(), color(RED), left(nullptr), right(nullptr), parent(nullptr) {}
+
+  Node(const Value& data)
+      : data(data),
+        color(RED),
+        left(nullptr),
+        right(nullptr),
+        parent(nullptr) {}
+};
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree() {
   nil_ = new Node();
   nil_->color = BLACK;
@@ -54,7 +71,40 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::find(const Key& key)
   }
 
   return end();
-};
+}
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+void RedBlackTree<Key, Value, KeyOfValue, Compare>::erase(iterator pos) {
+  Node* x = nil_;
+  Node* y = pos.node_;
+  bool y_original_color = y->color;
+
+  if (pos.node_->left == nil_) {
+    x = pos.node_->right;
+    transplant(pos.node_, pos.node_->right);
+  } else if (pos.node_->right == nil_) {
+    x = pos.node_->left;
+    transplant(pos.node_, pos.node_->left);
+  } else {
+    y = minimum(pos.node_->right);
+    y_original_color = y->color;
+    x = y->right;
+
+    if (y->parent == pos.node_)
+      x->parent = y;
+    else {
+      transplant(y, y->right);
+      y->right = pos.node_->right;
+      y->right->parent = y;
+    }
+
+    transplant(pos.node_, y);
+    y->left = pos.node_->left;
+    y->left->parent = y;
+    y->color = pos.node_->color;
+  }
+
+  fix_erase(x);
+}
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 auto RedBlackTree<Key, Value, KeyOfValue, Compare>::getRoot() -> Node* {
@@ -102,6 +152,26 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::RightRotate(Node* x) {
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::minimum(Node* node) const
+    -> Node* {
+  while (node->left != nil_) node = node->left;
+  return node;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+void RedBlackTree<Key, Value, KeyOfValue, Compare>::transplant(Node* u,
+                                                               Node* v) {
+  if (u->parent == nullptr)
+    root_ = v;
+  else if (u == u->parent->left)
+    u->parent->left = v;
+  else
+    u->parent->right = v;
+
+  v->parent = u->parent;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 void RedBlackTree<Key, Value, KeyOfValue, Compare>::fix_insert(Node* n) {
   while (n->parent && n->parent->color == RED) {
     Node* uncle = nullptr;
@@ -141,6 +211,69 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::fix_insert(Node* n) {
 
     root_->color = BLACK;
   }
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+void RedBlackTree<Key, Value, KeyOfValue, Compare>::fix_erase(Node* n) {
+  while (n != root_ && n->color == BLACK) {
+    Node* sibling = nullptr;
+    if (n == n->parent->left) {
+      sibling = n->parent->right;
+
+      if (sibling->color == RED) {
+        sibling->color = BLACK;
+        n->parent->color = RED;
+        LeftRotate(n->parent);
+        sibling = n->parent->right;
+      }
+
+      if (sibling->left->color == BLACK && sibling->right->color == BLACK) {
+        sibling->color = RED;
+        n = n->parent;
+      } else {
+        if (sibling->right->color == BLACK) {
+          sibling->left->color = BLACK;
+          sibling->color = RED;
+          RightRotate(sibling);
+          sibling = n->parent->right;
+        }
+
+        sibling->color = n->parent->color;
+        n->parent->color = BLACK;
+        sibling->right->color = BLACK;
+        LeftRotate(n->parent);
+        n = root_;
+      }
+    } else {
+      sibling = n->parent->left;
+
+      if (sibling->color == RED) {
+        sibling->color = BLACK;
+        n->parent->color = RED;
+        RightRotate(n->parent);
+        sibling = n->parent->left;
+      }
+
+      if (sibling->right->color == BLACK && sibling->left->color == BLACK) {
+        sibling->color = RED;
+        n = n->parent;
+      } else {
+        if (sibling->left->color == BLACK) {
+          sibling->right->color = BLACK;
+          sibling->color = RED;
+          LeftRotate(sibling);
+          sibling = n->parent->left;
+        }
+
+        sibling->color = n->parent->color;
+        n->parent->color = BLACK;
+        sibling->left->color = BLACK;
+        RightRotate(n->parent);
+        n = root_;
+      }
+    }
+  }
+  n->color = BLACK;
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>

@@ -9,22 +9,7 @@ template <typename Key, typename Value, typename KeyOfValue,
           typename Compare = std::less<Key>>
 class RedBlackTree {
  private:
-  struct Node {
-    Value data;
-    bool color;
-    Node *left, *right;
-    Node* parent;
-
-    Node()
-        : data(), color(RED), left(nullptr), right(nullptr), parent(nullptr) {}
-
-    Node(const Value& data)
-        : data(data),
-          color(RED),
-          left(nullptr),
-          right(nullptr),
-          parent(nullptr) {}
-  };
+  struct Node;
 
   Node* root_;
   Node* nil_;
@@ -35,7 +20,11 @@ class RedBlackTree {
   void LeftRotate(Node* x);
   void RightRotate(Node* x);
 
+  Node* minimum(Node* node) const;
+  void transplant(Node* u, Node* v);
+
   void fix_insert(Node* n);
+  void fix_erase(Node* n);
 
  public:
   template <typename T, bool IsConst>
@@ -48,6 +37,7 @@ class RedBlackTree {
 
   std::pair<iterator, bool> insert(const Value& data);
   iterator find(const Key& key);
+  void erase(iterator pos);
 
   Node* getRoot();
 

@@ -34,6 +34,7 @@ class RedBlackTree {
 
   void LeftRotate(Node* x);
   void RightRotate(Node* x);
+
   void fix_insert(Node* n);
 
  public:
@@ -46,6 +47,7 @@ class RedBlackTree {
   RedBlackTree();
 
   std::pair<iterator, bool> insert(const Value& data);
+  iterator find(const Key& key);
 
   Node* getRoot();
 

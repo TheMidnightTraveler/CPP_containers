@@ -38,6 +38,22 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
 
   fix_insert(new_node);
   return {iterator(new_node, this), true};
+}
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::find(const Key& key)
+    -> iterator {
+  Node* current = root_;
+
+  while (current != nil_) {
+    if (comp_(key, key_of_value_(current->data)))
+      current = current->left;
+    else if (comp_(key_of_value_(current->data), key))
+      current = current->right;
+    else
+      return iterator(current, this);
+  }
+
+  return end();
 };
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
@@ -133,6 +149,7 @@ class RedBlackTree<Key, Value, KeyOfValue, Compare>::Iterator {
  private:
   Node* node_;
   const RedBlackTree* tree;
+  friend class RedBlackTree;
 
  public:
   using value_type = T;
@@ -202,17 +219,11 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::end() const
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 auto RedBlackTree<Key, Value, KeyOfValue, Compare>::cbegin() const
     -> const_iterator {
-  // Node* current = root_;
-  // if (current == nil_) return cend();
-
-  // while (current->left != nil_) current = current->left;
-
-  // return const_iterator(current, this);
   return begin();
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 auto RedBlackTree<Key, Value, KeyOfValue, Compare>::cend() const
     -> const_iterator {
-  return const_iterator(nil_, this);
+  return end();
 }

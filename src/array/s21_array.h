@@ -15,44 +15,80 @@ class array {
   using const_iterator = const T *;
   using size_type = size_t;
 
-  array(){};  // TODO: контроль на нулевой и отрицательный размер массива
-  array(std::initializer_list<value_type> const &list) {
-    for (auto i = 0, p = list.begin(); p < list.end(); i++, p++) array_[i] = *p;
-  }
-  array(const array &a) {
-    for (size_t i = 0; i < array_Len; i++) array_[i] = a.array_[i];
-  }
-  array(array &&a) { *this = std::move(a); }
-  ~array(){};
+  array() {}  // TODO: контроль на отрицательный размер массива
 
-  array<T, N> operator=(array &&a);
+  array(std::initializer_list<value_type> const &list) {
+    auto p = list.begin();
+    size_type i = 0;
+    for (; p < list.end() && i < arrayLen_; i++, p++) array_[i] = *p;
+    for (; i < arrayLen_; i++) array_[i] = value_type{};
+  }
+
+  array(const array &a) {
+    size_type i = 0;
+    for (; i < arrayLen_ && i < a.arrayLen_; i++) array_[i] = a.array_[i];
+    for (; i < arrayLen_; i++) array_[i] = value_type{};
+  }
+
+  array(array &&a) { *this = std::move(a); }
+
+  ~array() {}
+
+  // array &operator=(array &&a);
+  array &operator=(const array &a);
 
   reference at(size_type pos) {
-    if (pos >= array_Len) throw std::out_of_range("Invalid index");
+    if (pos >= arrayLen_) throw std::out_of_range("Index is out of range");
     return *(array_ + pos);
   }
+
   reference operator[](size_type pos) { return *(array_ + pos); }
   const_reference front() { return *array_; }
-  const_reference back() { return *(array_ + array_Len - 1); }
+  const_reference back() { return *(array_ + arrayLen_ - 1); }
   iterator data() { return array_; }
 
   iterator begin() { return array_; }
-  iterator end() { return array_ + array_Len; }
-  // const_iterator begin() { return const array_; }
-  // const_iterator end() { return const (array_ + array_Len); }
+  iterator end() { return array_ + arrayLen_; }
+  const_iterator cbegin() const { return array_; }
+  const_iterator cend() const { return (array_ + arrayLen_); }
 
-  bool empty() { return array_Len == 0; }
-  size_type size() { return array_Len; }
-  size_type max_size() { return array_Len; }
+  bool empty() { return arrayLen_ == 0; }
+  size_type size() { return arrayLen_; }
+  size_type max_size() { return arrayLen_; }
 
-  void swap(array &other);
+  void swap(array &other) { std::swap(array_, other.array_); }
   void fill(const_reference value) {
-    for (size_type i = 0; i < array_Len; i++) array_[i] = value;
+    for (size_type i = 0; i < arrayLen_; i++) array_[i] = value;
   }
 
  private:
-  size_type array_Len = N;
+  size_type arrayLen_ = N;
   value_type array_[N];
+};
+
+template <typename T>
+class array<T, 0> {
+ public:
+  using value_type = T;
+  using reference = T &;
+  using const_reference = const T &;
+  using iterator = T *;
+  using const_iterator = const T *;
+  using size_type = size_t;
+
+  reference at(size_type) { throw std::out_of_range("Index is out of range"); }
+  const_reference front() const { throw std::invalid_argument("Empty Array"); }
+  const_reference back() const { throw std::invalid_argument("Empty Array"); }
+  iterator data() { return nullptr; }
+  iterator begin() { return nullptr; }
+  iterator end() { return nullptr; }
+  const_iterator cbegin() const { return nullptr; }
+  const_iterator cend() const { return nullptr; }
+  size_type size() { return 0; }
+  size_type max_size() { return 0; }
+  bool empty() { return true; }
+  void swap(array &) {}
+  void fill(const_reference) {}
 };
 
 #include "s21_array.tpp"

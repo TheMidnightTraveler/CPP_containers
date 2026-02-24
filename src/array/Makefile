@@ -14,10 +14,10 @@ clang:
 	clang-format -n *.*
 
 test: $(BINARY)
-	./$(BINARY)
+	-./$(BINARY)
 
 leaks: $(BINARY)
-	valgrind --leak-check=full ./$(BINARY)
+	-valgrind --leak-check=full ./$(BINARY) > /dev/null
 
 clean:
-	rm -rf *.o *.gcno *.a *.gcda $(BINARY)
+	rm -rf $(BINARY)

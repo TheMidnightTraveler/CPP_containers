@@ -32,7 +32,8 @@ RedBlackTree<Key, Value, KeyOfValue, Compare>::~RedBlackTree() {
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
-auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data,
+                                                           bool multi_insert)
     -> std::pair<iterator, bool> {
   Node* parent = nullptr;
   Node* current = root_;
@@ -41,7 +42,8 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
 
     if (comp_(key_of_value_(data), key_of_value_(current->data)))
       current = current->left;
-    else if (comp_(key_of_value_(current->data), key_of_value_(data)))
+    else if (multi_insert ||
+             comp_(key_of_value_(current->data), key_of_value_(data)))
       current = current->right;
     else
       return {iterator(current, this), false};

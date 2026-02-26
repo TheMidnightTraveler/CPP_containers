@@ -26,9 +26,40 @@ RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree() {
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree(
+    const RedBlackTree& other) {
+  root_ = copy_tree(other.root_, other.nil_);
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree(
+    RedBlackTree&& other)
+    : RedBlackTree() {
+  swap(other);
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 RedBlackTree<Key, Value, KeyOfValue, Compare>::~RedBlackTree() {
   clear();
   delete nil_;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::operator=(
+    const RedBlackTree& other) -> RedBlackTree& {
+  if (this != &other) {
+    clear();
+    root_ = copy_tree(other.root_, other.nil_);
+  }
+
+  return *this;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::operator=(
+    RedBlackTree&& other) -> RedBlackTree& {
+  swap(other);
+  return *this;
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
@@ -186,6 +217,30 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::transplant(Node* u,
     u->parent->right = v;
 
   v->parent = u->parent;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::copy_tree(Node* n,
+                                                              Node* nil)
+    -> Node* {
+  if (n == nil) return nil_;
+
+  Node* new_n = new Node(n->data);
+  new_n->color = n->color;
+  new_n->parent = n->parent;
+
+  new_n->left = copy_tree(n->left, nil);
+  new_n->right = copy_tree(n->right, nil);
+
+  return new_n;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+void RedBlackTree<Key, Value, KeyOfValue, Compare>::swap(RedBlackTree& other) {
+  std::swap(root_, other.root_);
+  std::swap(nil_, other.nil_);
+  std::swap(comp_, other.comp_);
+  std::swap(key_of_value_, other.key_of_value_);
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>

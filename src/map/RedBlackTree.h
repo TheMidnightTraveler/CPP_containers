@@ -23,6 +23,9 @@ class RedBlackTree {
   Node* minimum(Node* node) const;
   void transplant(Node* u, Node* v);
 
+  Node* copy_tree(Node* n, Node* nil);
+  void swap(RedBlackTree& other);
+
   void fix_insert(Node* n);
   void fix_erase(Node* n);
 
@@ -35,8 +38,14 @@ class RedBlackTree {
   using iterator = Iterator<Value, false>;
   using const_iterator = Iterator<Value, true>;
 
+ public:
   RedBlackTree();
+  RedBlackTree(const RedBlackTree& other);
+  RedBlackTree(RedBlackTree&& other);
   ~RedBlackTree();
+
+  RedBlackTree& operator=(const RedBlackTree& other);
+  RedBlackTree& operator=(RedBlackTree&& other);
 
   std::pair<iterator, bool> insert(const Value& data, const bool& multi_insert);
   iterator find(const Key& key);

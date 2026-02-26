@@ -1,11 +1,11 @@
 #ifndef S21_LIST_H
 #define S21_LIST_H
 
-#include <iostream>
+#include <cstddef>
+#include <initializer_list>
 
 namespace s21 {
 template <typename T>
-
 class list {
     private:
         struct NODE {
@@ -28,26 +28,30 @@ class list {
             private:
                 NODE *it;
             public:
-                iterator(NODE *node = nullptr) : it(node) {};
-                T& operator*() {return it->data;};
-                iterator& operator++() {
-                    if (it) it = it->next;
-                    return *this;
-                }
-                iterator operator++(int) {
-                    iterator temp = *this;
-                    if (it) ++(*this);
-                    return temp;
-                }
-                iterator& operator--() {
-                    if (it) it = it->prev;
-                    return *this;
-                }
-                iterator operator--(int) {
-                    iterator temp = *this;
-                    if (it) --(*this);
-                    return temp;
-                }
+                iterator(NODE *node = nullptr);
+                T& operator*();
+                T* operator->();
+                iterator& operator++();
+                iterator operator++(int);
+                iterator& operator--();
+                iterator operator--(int);
+                bool operator==(const iterator& other) const;
+                bool operator!=(const iterator& other) const;
+        };
+
+        class const_iterator {
+            private:
+                NODE *it;
+            public:
+                const_iterator(NODE *node = nullptr);
+                const T& operator*() const;
+                const T* operator->() const;
+                const_iterator& operator++();
+                const_iterator operator++(int);
+                const_iterator& operator--();
+                const_iterator operator--(int);
+                bool operator==(const const_iterator& other) const;
+                bool operator!=(const const_iterator& other) const;
         };
 
         list();
@@ -55,16 +59,24 @@ class list {
         list(std::initializer_list<value_type> const &items);
         list(const list &l);
         list(list &&l) noexcept;
+        list& operator=(list &&l) noexcept;
         ~list();
 
         iterator begin();
         iterator end();
 
+        const_iterator begin() const;
+        const_iterator end() const;
+
         void push_back(const_reference value);
         size_t size();
+        void clear();
 
 };
-}
 
+}
+#ifndef S21_LIST_TPP_CONTEXT
+#include "s21_list.tpp"
+#endif
 
 #endif

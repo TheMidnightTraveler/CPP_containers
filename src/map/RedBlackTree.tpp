@@ -26,24 +26,29 @@ RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree() {
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+RedBlackTree<Key, Value, KeyOfValue, Compare>::~RedBlackTree() {
+  clear();
+  delete nil_;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
     -> std::pair<iterator, bool> {
-  Node* new_node = new Node(data);
-  new_node->left = new_node->right = nil_;
-
   Node* parent = nullptr;
   Node* current = root_;
   while (current != nil_) {
     parent = current;
 
-    if (comp_(key_of_value_(new_node->data), key_of_value_(current->data)))
+    if (comp_(key_of_value_(data), key_of_value_(current->data)))
       current = current->left;
-    else if (comp_(key_of_value_(current->data), key_of_value_(new_node->data)))
+    else if (comp_(key_of_value_(current->data), key_of_value_(data)))
       current = current->right;
     else
       return {iterator(current, this), false};
   }
 
+  Node* new_node = new Node(data);
+  new_node->left = new_node->right = nil_;
   new_node->parent = parent;
   if (parent == nullptr) {
     root_ = new_node;
@@ -56,6 +61,7 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
   fix_insert(new_node);
   return {iterator(new_node, this), true};
 }
+
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 auto RedBlackTree<Key, Value, KeyOfValue, Compare>::find(const Key& key)
     -> iterator {
@@ -72,6 +78,7 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::find(const Key& key)
 
   return end();
 }
+
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 void RedBlackTree<Key, Value, KeyOfValue, Compare>::erase(iterator pos) {
   Node* x = nil_;
@@ -104,6 +111,15 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::erase(iterator pos) {
   }
 
   fix_erase(x);
+  delete pos.node_;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+void RedBlackTree<Key, Value, KeyOfValue, Compare>::clear() {
+  if (root_ != nil_) {
+    free_node(root_);
+    root_ = nil_;
+  }
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
@@ -274,6 +290,15 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::fix_erase(Node* n) {
     }
   }
   n->color = BLACK;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+void RedBlackTree<Key, Value, KeyOfValue, Compare>::free_node(Node* n) {
+  if (n == nil_) return;
+
+  free_node(n->left);
+  free_node(n->right);
+  delete n;
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>

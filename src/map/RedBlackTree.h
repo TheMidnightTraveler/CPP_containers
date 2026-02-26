@@ -26,6 +26,8 @@ class RedBlackTree {
   void fix_insert(Node* n);
   void fix_erase(Node* n);
 
+  void free_node(Node* n);
+
  public:
   template <typename T, bool IsConst>
   class Iterator;
@@ -34,10 +36,12 @@ class RedBlackTree {
   using const_iterator = Iterator<Value, true>;
 
   RedBlackTree();
+  ~RedBlackTree();
 
   std::pair<iterator, bool> insert(const Value& data);
   iterator find(const Key& key);
   void erase(iterator pos);
+  void clear();
 
   Node* getRoot();
 

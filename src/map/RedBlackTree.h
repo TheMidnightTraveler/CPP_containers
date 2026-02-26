@@ -38,7 +38,7 @@ class RedBlackTree {
   RedBlackTree();
   ~RedBlackTree();
 
-  std::pair<iterator, bool> insert(const Value& data, bool multi_insert);
+  std::pair<iterator, bool> insert(const Value& data, const bool& multi_insert);
   iterator find(const Key& key);
   void erase(iterator pos);
   void clear();

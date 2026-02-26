@@ -32,9 +32,8 @@ RedBlackTree<Key, Value, KeyOfValue, Compare>::~RedBlackTree() {
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
-auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data,
-                                                           bool multi_insert)
-    -> std::pair<iterator, bool> {
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(
+    const Value& data, const bool& multi_insert) -> std::pair<iterator, bool> {
   Node* parent = nullptr;
   Node* current = root_;
   while (current != nil_) {

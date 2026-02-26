@@ -68,8 +68,14 @@ class list {
         const_iterator begin() const;
         const_iterator end() const;
 
+        const_reference front() const;
+        const_reference back() const;
+
+        bool empty();
+        size_type size();
+        size_type max_size();
+
         void push_back(const_reference value);
-        size_t size();
         void clear();
 
 };

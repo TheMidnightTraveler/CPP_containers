@@ -1,6 +1,8 @@
 #ifndef S21_LIST_TPP
 #define S21_LIST_TPP
 
+#include <limits>
+#include <stdexcept>
 #define S21_LIST_TPP_CONTEXT
 #include "s21_list.h"
 #undef S21_LIST_TPP_CONTEXT
@@ -129,6 +131,38 @@ bool list<T>::const_iterator::operator!=(
 }
 
 template <typename T>
+typename list<T>::const_reference list<T>::front() const {
+  if (head == nullptr){
+    throw std::out_of_range("list::front(): list is empty");
+  }
+  return head->data;
+}
+
+template <typename T>
+typename list<T>::const_reference list<T>::back() const {
+  if (tail == nullptr){
+    throw std::out_of_range("list::back(): list is empty");
+  }
+  return tail->data;
+}
+
+template <typename T>
+bool list<T>::empty() {
+  return head == nullptr;
+}
+
+template <typename T>
+typename list<T>::size_type list<T>::size() {
+  return size_list;
+}
+
+
+template <typename T>
+typename list<T>::size_type list<T>::max_size() {
+  return std::numeric_limits<size_type>::max() / sizeof(NODE);
+}
+
+template <typename T>
 list<T>::list() : head(nullptr), tail(nullptr), size_list(0){};
 
 template <typename T>
@@ -189,6 +223,6 @@ void list<T>::clear() {
   tail = nullptr;
   size_list = 0;
 }
-}  // namespace s21
+}
 
 #endif  // S21_LIST_TPP

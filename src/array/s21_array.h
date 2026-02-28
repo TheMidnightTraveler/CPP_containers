@@ -16,7 +16,8 @@ class array {
 
  private:
   size_type arrayLen_ = N;
-  value_type *array_ = new value_type[N];
+  value_type arr_[N];
+  value_type *array_ = arr_;
 
  public:
   array() {}  // TODO: контроль на отрицательный размер массива
@@ -32,7 +33,7 @@ class array {
 
   array(array &&a) noexcept { *this = std::move(a); }
 
-  ~array() { delete[] array_; }
+  ~array() {}
 
   array &operator=(const array &a) {
     size_type i = 0;
@@ -42,7 +43,6 @@ class array {
   }
 
   array &operator=(array &&a) noexcept {
-    delete[] array_;
     array_ = std::exchange(a.array_, nullptr);
     arrayLen_ = std::exchange(a.arrayLen_, 0);
     return *this;

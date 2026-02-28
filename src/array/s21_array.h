@@ -7,7 +7,6 @@ namespace s21 {
 
 template <typename T, size_t N>
 class array {
- public:
   using value_type = T;
   using reference = T &;
   using const_reference = const T &;
@@ -15,27 +14,39 @@ class array {
   using const_iterator = const T *;
   using size_type = size_t;
 
+ private:
+  size_type arrayLen_ = N;
+  value_type *array_ = new value_type[N];
+
+ public:
   array() {}  // TODO: контроль на отрицательный размер массива
 
   array(std::initializer_list<value_type> const &list) {
     auto p = list.begin();
     size_type i = 0;
-    for (; p < list.end() && i < arrayLen_; i++, p++) array_[i] = *p;
+    for (; i < arrayLen_ && p < list.end(); i++, p++) array_[i] = *p;
     for (; i < arrayLen_; i++) array_[i] = value_type{};
   }
 
-  array(const array &a) {
+  array(const array &a) { *this = a; }
+
+  array(array &&a) noexcept { *this = std::move(a); }
+
+  ~array() { delete[] array_; }
+
+  array &operator=(const array &a) {
     size_type i = 0;
     for (; i < arrayLen_ && i < a.arrayLen_; i++) array_[i] = a.array_[i];
     for (; i < arrayLen_; i++) array_[i] = value_type{};
+    return *this;
   }
 
-  array(array &&a) { *this = std::move(a); }
-
-  ~array() {}
-
-  // array &operator=(array &&a);
-  array &operator=(const array &a);
+  array &operator=(array &&a) noexcept {
+    delete[] array_;
+    array_ = std::exchange(a.array_, nullptr);
+    arrayLen_ = std::exchange(a.arrayLen_, 0);
+    return *this;
+  }
 
   reference at(size_type pos) {
     if (pos >= arrayLen_) throw std::out_of_range("Index is out of range");
@@ -60,15 +71,10 @@ class array {
   void fill(const_reference value) {
     for (size_type i = 0; i < arrayLen_; i++) array_[i] = value;
   }
-
- private:
-  size_type arrayLen_ = N;
-  value_type array_[N];
 };
 
 template <typename T>
 class array<T, 0> {
- public:
   using value_type = T;
   using reference = T &;
   using const_reference = const T &;
@@ -76,6 +82,7 @@ class array<T, 0> {
   using const_iterator = const T *;
   using size_type = size_t;
 
+ public:
   reference at(size_type) { throw std::out_of_range("Index is out of range"); }
   const_reference front() const { throw std::invalid_argument("Empty Array"); }
   const_reference back() const { throw std::invalid_argument("Empty Array"); }
@@ -90,8 +97,6 @@ class array<T, 0> {
   void swap(array &) {}
   void fill(const_reference) {}
 };
-
-#include "s21_array.tpp"
 
 }  // namespace s21
 

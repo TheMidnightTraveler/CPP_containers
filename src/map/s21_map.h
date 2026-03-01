@@ -30,6 +30,23 @@ class map {
  public:
   map() = default;
 
+  map(std::initializer_list<value_type> const& items) {
+    for (const auto& item : items) insert(item);
+  }
+
+  map(const map& m) {
+    for (auto it = m.begin(); it != m.end(); ++it) insert(*it);
+  }
+
+  map(map&& m) : tree_(std::move(m.tree_)) {}
+
+  ~map() = default;
+
+  map& operator=(map&& m) {
+    if (this != &m) tree_ = std::move(m.tree_);
+    return *this;
+  }
+
   std::pair<iterator, bool> insert(const value_type& value) {
     return tree_.insert(value);
   };

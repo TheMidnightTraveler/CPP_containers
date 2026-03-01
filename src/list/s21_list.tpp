@@ -213,16 +213,237 @@ list<T>::~list() {
 
 template <typename T>
 void list<T>::clear() {
-  NODE* cur = head;
-  while (cur) {
-    NODE* next = cur->next;
-    delete cur;
-    cur = next;
+  NODE* curr = head;
+  while (curr) {
+    NODE* next = curr->next;
+    delete curr;
+    curr = next;
   }
   head = nullptr;
   tail = nullptr;
   size_list = 0;
 }
+
+template <typename T>
+typename list<T>::iterator list<T>::insert(iterator pos, const_reference value) {
+  // Проверяется, не достигнут ли максимально допустимый размер списка.
+  if (size_list >= max_size()) throw std::length_error("list::insert(): max_size exceeded");
+
+  // Создаётся новый узел с переданным значением.
+  NODE* new_el = new NODE(value);
+
+  // Обрабатывается вставка в пустой список.
+  if (head == nullptr) {
+    // Для пустого списка новый узел становится и головой, и хвостом.
+    head = tail = new_el;
+  } else {
+    // Определяется текущий узел позиции вставки (nullptr при вставке в конец).
+    NODE* curr = (pos == end()) ? nullptr : pos.it;
+    // Определяется предыдущий узел относительно позиции вставки.
+    NODE* prev = (curr == nullptr) ? tail : curr->prev;
+
+    // Новый узел связывается с левым и правым соседями.
+    new_el->prev = prev;
+    new_el->next = curr;
+
+    // Обновляется левая связь: либо next у предыдущего узла, либо head.
+    if (prev) prev->next = new_el;
+    else head = new_el;
+
+    // Обновляется правая связь: либо prev у текущего узла, либо tail.
+    if (curr) curr->prev = new_el;
+    else tail = new_el;
+  }
+
+  // Увеличивается счётчик элементов после успешной вставки.
+  size_list++;
+  // Возвращается итератор на вставленный узел.
+  return iterator(new_el);
+}
+
+template <typename T>
+void list<T>::erase(iterator pos) {
+  if (head == nullptr) throw std::out_of_range("list::erase(): list is empty");
+  if (pos == end()) throw std::logic_error("list::erase(): cannot erase end() iterator");
+  NODE* curr = pos.it;
+  NODE* prev = curr->prev;
+  NODE* next = curr->next;
+
+  if (prev) prev->next = next;
+  else head = next;
+
+  if (next) next->prev = prev;
+  else tail = prev;
+   
+  delete curr;
+  size_list--;
+}
+
+template <typename T>
+void list<T>::push_back(const_reference value) {
+  if (size_list >= max_size()) throw std::length_error("list::push_back(): max_size exceeded");
+
+  NODE* new_el = new NODE(value);
+
+  if (head == nullptr) {
+    head = tail = new_el;
+  } else {
+    tail->next = new_el;
+    new_el->prev = tail;
+    tail = new_el;
+  }
+  size_list++;
+}
+
+template <typename T>
+void list<T>::pop_back() {
+  if (head == nullptr) throw std::out_of_range("list::pop_back(): list is empty");
+
+  NODE* old_tail = tail;
+  if (head == tail) {
+    head = tail = nullptr;
+  } else {
+    tail = old_tail->prev;
+    tail->next = nullptr;
+  }
+  delete old_tail;
+  size_list--;
+}
+
+template <typename T>
+void list<T>::push_front(const_reference value) {
+  if (size_list >= max_size()) throw std::length_error("list::push_front(): max_size exceeded");
+
+  NODE* new_el = new NODE(value);
+
+  if (head == nullptr) {
+    head = tail = new_el;
+  } else {
+    head->prev = new_el;
+    new_el->next = head;
+    head = new_el;
+  }
+
+  size_list++;
+
+}
+
+template <typename T>
+void list<T>::pop_front() {
+  if (head == nullptr) throw std::out_of_range("list::pop_front(): list is empty");
+
+  NODE* old_head = head;
+  if (head == tail) {
+    head = tail = nullptr;
+  } else {
+    head = old_head->next;
+    head->prev = nullptr;
+  }
+  delete old_head;
+  size_list--;
+}
+
+template <typename T>
+void list<T>::swap(list &other) {
+  NODE* tmp_head = other.head;
+  NODE* tmp_tail = other.tail;
+  size_type tmp_size = other.size_list;
+  other.head = this->head;
+  other.tail = this->tail;
+  other.size_list = this->size_list;
+  this->head = tmp_head;
+  this->tail = tmp_tail;
+  this->size_list = tmp_size;
+}
+
+template <typename T>
+void list<T>::merge(list &other) {
+  if (this == &other || other.empty()) return;
+
+  NODE* curr = head;
+
+  while (other.head) {
+
+    NODE* curr_other = other.head;
+    other.head = curr_other->next;
+    if (curr_other->next) curr_other->next->prev = nullptr;
+    else other.tail = nullptr;
+
+    curr_other->next = nullptr;
+    curr_other->prev = nullptr;
+
+    other.size_list--;
+
+    while (curr != nullptr && curr->data <= curr_other->data) curr = curr->next;
+    if (curr == nullptr) {
+      curr_other->prev = tail;
+      curr_other->next = nullptr;
+      if (tail) {
+        tail->next = curr_other;
+        tail = curr_other;
+      } else head = tail = curr_other;
+    } else {
+      NODE* prev = curr->prev;
+
+      curr_other->next = curr;
+      curr_other->prev = prev;
+
+      curr->prev = curr_other;
+
+      if (prev) prev->next = curr_other;
+      else head = curr_other;
+    }
+    size_list++;
+
+  }
+}
+
+
+template <typename T>
+void list<T>::splice(const_iterator pos, list& other) {
+  if (this == &other || other.empty()) return;
+
+  NODE* curr = pos.it;
+
+  while (other.head) {
+
+    NODE* curr_other = other.head;
+    other.head = curr_other->next;
+    if (curr_other->next) curr_other->next->prev = nullptr;
+    else other.tail = nullptr;
+
+    curr_other->next = nullptr;
+    curr_other->prev = nullptr;
+
+    other.size_list--;
+
+    if (curr == nullptr) {
+      curr_other->prev = tail;
+      curr_other->next = nullptr;
+      if (tail) {
+        tail->next = curr_other;
+        tail = curr_other;
+      } else head = tail = curr_other;
+    } else {
+      NODE* prev = curr->prev;
+
+      curr_other->next = curr;
+      curr_other->prev = prev;
+
+      curr->prev = curr_other;
+
+      if (prev) prev->next = curr_other;
+      else head = curr_other;
+    }
+    size_list++;
+  }
+}
+
+template <typename T>
+void list<T>::reverse() {
+  
+}
+
 }
 
 #endif  // S21_LIST_TPP

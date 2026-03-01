@@ -25,6 +25,7 @@ class list {
         using const_reference = const T&;
 
         class iterator {
+            friend class list<T>;
             private:
                 NODE *it;
             public:
@@ -75,8 +76,19 @@ class list {
         size_type size();
         size_type max_size();
 
-        void push_back(const_reference value);
         void clear();
+        iterator insert(iterator pos, const_reference value);
+        void erase(iterator pos);
+        void push_back(const_reference value);
+        void pop_back();
+        void push_front(const_reference value);
+        void pop_front();
+        void swap(list& other);
+        void merge(list& other);
+        void splice(const_iterator pos, list& other);
+        void reverse();
+        void unique();
+        void sort();
 
 };
 

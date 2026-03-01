@@ -19,8 +19,7 @@ class map {
   using value_type = std::pair<const key_type, mapped_type>;
   using reference = value_type&;
   using const_reference = const value_type&;
-  using Tree = RedBlackTree<Key, std::pair<const key_type, mapped_type>,
-                            GetFirst, Compare>;
+  using Tree = RedBlackTree<key_type, value_type, GetFirst, Compare>;
   using iterator = typename Tree::iterator;
   using const_iterator = typename Tree::const_iterator;
   using size_type = size_t;
@@ -34,6 +33,10 @@ class map {
   std::pair<iterator, bool> insert(const value_type& value) {
     return tree_.insert(value);
   };
+
+  iterator find(const Key& key) { return tree_.find(key); }
+  void erase(iterator pos) { tree_.erase(pos); };
+  void clear() { tree_.clear(); }
 
   iterator begin() { return tree_.begin(); };
   iterator end() { return tree_.end(); };

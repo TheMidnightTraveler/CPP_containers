@@ -34,6 +34,10 @@ class map {
     return tree_.insert(value);
   };
 
+  std::pair<iterator, bool> insert(const Key& key, const T& value) {
+    return tree_.insert(value_type(key, value));
+  }
+
   iterator find(const Key& key) { return tree_.find(key); }
   void erase(iterator pos) { tree_.erase(pos); };
   void clear() { tree_.clear(); }

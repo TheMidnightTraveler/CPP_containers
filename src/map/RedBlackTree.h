@@ -17,6 +17,8 @@ class RedBlackTree {
   KeyOfValue key_of_value_;
   Compare comp_;
 
+  bool isMulti_ = false;
+
   void LeftRotate(Node* x);
   void RightRotate(Node* x);
 
@@ -40,6 +42,7 @@ class RedBlackTree {
 
  public:
   RedBlackTree();
+  RedBlackTree(const bool& isMulti);
   RedBlackTree(const RedBlackTree& other);
   RedBlackTree(RedBlackTree&& other);
   ~RedBlackTree();
@@ -47,7 +50,7 @@ class RedBlackTree {
   RedBlackTree& operator=(const RedBlackTree& other);
   RedBlackTree& operator=(RedBlackTree&& other);
 
-  std::pair<iterator, bool> insert(const Value& data, const bool& multi_insert);
+  std::pair<iterator, bool> insert(const Value& data);
   iterator find(const Key& key);
   void erase(iterator pos);
   void clear();

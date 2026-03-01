@@ -26,6 +26,12 @@ RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree() {
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree(const bool& isMulti)
+    : RedBlackTree() {
+  isMulti_ = isMulti;
+}
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree(
     const RedBlackTree& other) {
   root_ = copy_tree(other.root_, other.nil_);
@@ -63,8 +69,8 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::operator=(
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
-auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(
-    const Value& data, const bool& multi_insert) -> std::pair<iterator, bool> {
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
+    -> std::pair<iterator, bool> {
   Node* parent = nullptr;
   Node* current = root_;
   while (current != nil_) {
@@ -72,7 +78,7 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(
 
     if (comp_(key_of_value_(data), key_of_value_(current->data)))
       current = current->left;
-    else if (multi_insert ||
+    else if (isMulti_ ||
              comp_(key_of_value_(current->data), key_of_value_(data)))
       current = current->right;
     else

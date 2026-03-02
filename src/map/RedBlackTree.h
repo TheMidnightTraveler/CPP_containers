@@ -25,7 +25,7 @@ class RedBlackTree {
   Node* minimum(Node* node) const;
   void transplant(Node* u, Node* v);
 
-  Node* copy_tree(Node* n, Node* nil);
+  Node* copy_tree(Node* n, Node* nil, Node* parent);
   void swap(RedBlackTree& other);
 
   void fix_insert(Node* n);

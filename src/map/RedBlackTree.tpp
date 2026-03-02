@@ -17,7 +17,8 @@ struct RedBlackTree<Key, Value, KeyOfValue, Compare>::Node {
 };
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
-RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree() {
+RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree()
+    : isMulti_(false) {
   nil_ = new Node();
   nil_->color = BLACK;
   nil_->left = nil_;
@@ -33,8 +34,9 @@ RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree(const bool& isMulti)
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 RedBlackTree<Key, Value, KeyOfValue, Compare>::RedBlackTree(
-    const RedBlackTree& other) {
-  root_ = copy_tree(other.root_, other.nil_);
+    const RedBlackTree& other)
+    : RedBlackTree() {
+  root_ = copy_tree(other.root_, other.nil_, nullptr);
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
@@ -55,7 +57,7 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::operator=(
     const RedBlackTree& other) -> RedBlackTree& {
   if (this != &other) {
     clear();
-    root_ = copy_tree(other.root_, other.nil_);
+    root_ = copy_tree(other.root_, other.nil_, nullptr);
   }
 
   return *this;
@@ -227,16 +229,17 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::transplant(Node* u,
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 auto RedBlackTree<Key, Value, KeyOfValue, Compare>::copy_tree(Node* n,
-                                                              Node* nil)
+                                                              Node* nil,
+                                                              Node* parent)
     -> Node* {
   if (n == nil) return nil_;
 
   Node* new_n = new Node(n->data);
   new_n->color = n->color;
-  new_n->parent = n->parent;
+  new_n->parent = parent;
 
-  new_n->left = copy_tree(n->left, nil);
-  new_n->right = copy_tree(n->right, nil);
+  new_n->left = copy_tree(n->left, nil, new_n);
+  new_n->right = copy_tree(n->right, nil, new_n);
 
   return new_n;
 }
@@ -377,7 +380,8 @@ class RedBlackTree<Key, Value, KeyOfValue, Compare>::Iterator {
   using pointer = std::conditional_t<IsConst, const value_type*, value_type*>;
 
   Iterator(Node* n, const RedBlackTree* t) : node_(n), tree(t) {}
-  Iterator(const Iterator<value_type, false>& other) : node_(other.node_) {}
+  Iterator(const Iterator<value_type, false>& other)
+      : node_(other.node_), tree(other.tree) {}
 
   reference operator*() const { return node_->data; }
   pointer operator->() const { return &node_->data; }

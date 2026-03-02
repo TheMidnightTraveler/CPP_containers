@@ -99,6 +99,7 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert(const Value& data)
     parent->right = new_node;
 
   fix_insert(new_node);
+  ++size_;
   return {iterator(new_node, this), true};
 }
 
@@ -151,6 +152,7 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::erase(iterator pos) {
   }
 
   fix_erase(x);
+  --size_;
   delete pos.node_;
 }
 
@@ -159,6 +161,7 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::clear() {
   if (root_ != nil_) {
     free_node(root_);
     root_ = nil_;
+    size_ = 0;
   }
 }
 
@@ -250,6 +253,8 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::swap(RedBlackTree& other) {
   std::swap(nil_, other.nil_);
   std::swap(comp_, other.comp_);
   std::swap(key_of_value_, other.key_of_value_);
+  std::swap(isMulti_, other.isMulti_);
+  std::swap(size_, other.size_);
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>

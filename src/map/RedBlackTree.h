@@ -2,6 +2,7 @@
 #define REDBLACKTREE_H
 
 #include <functional>
+#include <limits>
 #define BLACK 0
 #define RED 1
 
@@ -18,6 +19,7 @@ class RedBlackTree {
   Compare comp_;
 
   bool isMulti_ = false;
+  size_t size_ = 0;
 
   void LeftRotate(Node* x);
   void RightRotate(Node* x);
@@ -56,6 +58,9 @@ class RedBlackTree {
   void clear();
 
   Node* getRoot();
+  size_t size() const { return size_; }
+  bool empty() const { return size_ == 0; }
+  size_t max_size() const { return std::numeric_limits<size_t>::max(); }
 
   iterator begin();
   iterator end();

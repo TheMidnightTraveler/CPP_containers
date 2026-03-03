@@ -70,7 +70,7 @@ class map {
   void merge(map& other);
 
   // Map Lookup
-  bool contains(const Key& key) const { return find(key) != end(); }
+  bool contains(const Key& key) { return find(key) != end(); }
 };
 
 #include "s21_map.tpp"

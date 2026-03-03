@@ -1,5 +1,6 @@
 #ifndef S21_MAP_H
 #define S21_MAP_H
+
 #include "RedBlackTree.h"
 
 namespace s21 {
@@ -14,6 +15,7 @@ class map {
   };
 
  public:
+  // Map Member type
   using key_type = Key;
   using mapped_type = T;
   using value_type = std::pair<const key_type, mapped_type>;
@@ -28,36 +30,28 @@ class map {
   Tree tree_;
 
  public:
+  // Map Member functions
   map() = default;
-
-  map(std::initializer_list<value_type> const& items) {
-    for (const auto& item : items) insert(item);
-  }
-
-  map(const map& m) {
-    for (auto it = m.begin(); it != m.end(); ++it) insert(*it);
-  }
-
+  map(std::initializer_list<value_type> const& items);
+  map(const map& m);
   map(map&& m) : tree_(std::move(m.tree_)) {}
-
   ~map() = default;
 
-  map& operator=(map&& m) {
-    if (this != &m) tree_ = std::move(m.tree_);
-    return *this;
-  }
+  map& operator=(map&& m);
 
-  std::pair<iterator, bool> insert(const value_type& value) {
-    return tree_.insert(value);
-  };
-
-  std::pair<iterator, bool> insert(const Key& key, const T& value) {
-    return tree_.insert(value_type(key, value));
-  }
+  // Map Modifiers
+  std::pair<iterator, bool> insert(const value_type& value);
+  std::pair<iterator, bool> insert(const Key& key, const T& value);
 
   iterator find(const Key& key) { return tree_.find(key); }
   void erase(iterator pos) { tree_.erase(pos); };
   void clear() { tree_.clear(); }
+
+  // Map Element access
+  T& at(const Key& key);
+  T& operator[](const Key& key);
+
+  size_type max_size() const { return tree_.max_size(); }
 
   iterator begin() { return tree_.begin(); };
   iterator end() { return tree_.end(); };
@@ -69,8 +63,7 @@ class map {
   const_iterator cend() const { return tree_.cend(); }
 };
 
-}  // namespace s21
-
 #include "s21_map.tpp"
+}  // namespace s21
 
 #endif  // S21_MAP_H

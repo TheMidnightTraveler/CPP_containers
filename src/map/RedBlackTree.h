@@ -60,7 +60,9 @@ class RedBlackTree {
   Node* getRoot();
   size_t size() const { return size_; }
   bool empty() const { return size_ == 0; }
-  size_t max_size() const { return std::numeric_limits<size_t>::max(); }
+  size_t max_size() const {
+    return std::numeric_limits<size_t>::max() / sizeof(Node);
+  }
 
   iterator begin();
   iterator end();

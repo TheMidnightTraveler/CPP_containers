@@ -50,6 +50,9 @@ class map {
   void swap(map& other) { tree_.swap(other.tree_); }
   void merge(map& other);
 
+  // Map Lookup
+  bool contains(const Key& key) { return find(key) != end(); }
+
   // Map Element access
   T& at(const Key& key);
   T& operator[](const Key& key);

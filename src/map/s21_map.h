@@ -48,6 +48,7 @@ class map {
   iterator find(const Key& key) { return tree_.find(key); }
   void erase(iterator pos) { tree_.erase(pos); };
   void swap(map& other) { tree_.swap(other.tree_); }
+  void merge(map& other);
 
   // Map Element access
   T& at(const Key& key);

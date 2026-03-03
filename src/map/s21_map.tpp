@@ -39,6 +39,16 @@ auto s21::map<Key, T, Compare>::insert_or_assign(const Key& key, const T& obj)
 }
 
 template <typename Key, typename T, typename Compare>
+void s21::map<Key, T, Compare>::merge(map& other) {
+  for (iterator it = other.begin(); it != other.end();) {
+    iterator next = it;
+    ++next;
+    if (insert(*it).second) other.erase(it);
+    it = next;
+  }
+}
+
+template <typename Key, typename T, typename Compare>
 T& s21::map<Key, T, Compare>::at(const Key& key) {
   iterator it = find(key);
   if (it == end()) throw std::out_of_range("Out of range");

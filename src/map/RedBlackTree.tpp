@@ -231,15 +231,14 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::transplant(Node* u,
 }
 
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
-auto RedBlackTree<Key, Value, KeyOfValue, Compare>::copy_tree(Node* n,
-                                                              Node* nil,
-                                                              Node* parent)
-    -> Node* {
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::copy_tree(
+    Node* n, Node* nil, Node* parent) -> Node* {
   if (n == nil) return nil_;
 
   Node* new_n = new Node(n->data);
   new_n->color = n->color;
   new_n->parent = parent;
+  ++size_;
 
   new_n->left = copy_tree(n->left, nil, new_n);
   new_n->right = copy_tree(n->right, nil, new_n);
@@ -390,6 +389,7 @@ class RedBlackTree<Key, Value, KeyOfValue, Compare>::Iterator {
 
   reference operator*() const { return node_->data; }
   pointer operator->() const { return &node_->data; }
+  Iterator& operator=(const Iterator&) = default;
 
   bool operator==(const Iterator& other) const { return node_ == other.node_; }
   bool operator!=(const Iterator& other) const { return node_ != other.node_; }
@@ -410,6 +410,39 @@ class RedBlackTree<Key, Value, KeyOfValue, Compare>::Iterator {
     }
 
     return *this;
+  }
+
+  Iterator operator++(int) {
+    Iterator tmp = *this;
+    ++(*this);
+    return tmp;
+  }
+
+  Iterator& operator--() {
+    if (node_ == tree->nil_) {
+      node_ = tree->root_;
+      while (node_->right != tree->nil_) node_ = node_->right;
+      return *this;
+    }
+
+    if (node_->left != tree->nil_) {
+      node_ = node_->left;
+      while (node_->right != tree->nil_) node_ = node_->right;
+    } else {
+      Node* parent = node_->parent;
+      while (parent && node_ == parent->left) {
+        node_ = parent;
+        parent = parent->parent;
+      }
+      node_ = (parent ? parent : tree->nil_);
+    }
+    return *this;
+  }
+
+  Iterator operator--(int) {
+    Iterator tmp = *this;
+    --(*this);
+    return tmp;
   }
 };
 

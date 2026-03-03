@@ -5,9 +5,7 @@ s21::map<Key, T, Compare>::map(std::initializer_list<value_type> const& items) {
 }
 
 template <typename Key, typename T, typename Compare>
-s21::map<Key, T, Compare>::map(const map& m) {
-  for (auto it = m.begin(); it != m.end(); ++it) insert(*it);
-}
+s21::map<Key, T, Compare>::map(const map& m) : tree_(m.tree_) {}
 
 template <typename Key, typename T, typename Compare>
 auto s21::map<Key, T, Compare>::operator=(map&& m) -> map& {

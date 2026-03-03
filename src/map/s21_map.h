@@ -39,6 +39,25 @@ class map {
 
   map& operator=(map&& m);
 
+  // Map Element access
+  T& at(const Key& key);
+  T& operator[](const Key& key);
+
+  // Map Iterators
+  iterator begin() { return tree_.begin(); };
+  iterator end() { return tree_.end(); };
+
+  const_iterator begin() const { return tree_.begin(); }
+  const_iterator end() const { return tree_.end(); }
+
+  const_iterator cbegin() const { return tree_.cbegin(); }
+  const_iterator cend() const { return tree_.cend(); }
+
+  // Map Capacity
+  bool empty() const { return tree_.empty(); }
+  size_type size() const { return tree_.size(); }
+  size_type max_size() const { return tree_.max_size(); }
+
   // Map Modifiers
   void clear() { tree_.clear(); }
   std::pair<iterator, bool> insert(const value_type& value);
@@ -51,22 +70,7 @@ class map {
   void merge(map& other);
 
   // Map Lookup
-  bool contains(const Key& key) { return find(key) != end(); }
-
-  // Map Element access
-  T& at(const Key& key);
-  T& operator[](const Key& key);
-
-  size_type max_size() const { return tree_.max_size(); }
-
-  iterator begin() { return tree_.begin(); };
-  iterator end() { return tree_.end(); };
-
-  const_iterator begin() const { return tree_.begin(); }
-  const_iterator end() const { return tree_.end(); }
-
-  const_iterator cbegin() const { return tree_.cbegin(); }
-  const_iterator cend() const { return tree_.cend(); }
+  bool contains(const Key& key) const { return find(key) != end(); }
 };
 
 #include "s21_map.tpp"

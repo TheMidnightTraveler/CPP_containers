@@ -41,6 +41,7 @@ class list {
         };
 
         class const_iterator {
+            friend class list<T>;
             private:
                 NODE *it;
             public:
@@ -86,6 +87,7 @@ class list {
         void swap(list& other);
         void merge(list& other);
         void splice(const_iterator pos, list& other);
+        void splice(const_iterator pos, list& other, const_iterator first, const_iterator last);
         void reverse();
         void unique();
         void sort();

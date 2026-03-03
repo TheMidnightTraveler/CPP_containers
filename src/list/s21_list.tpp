@@ -440,8 +440,109 @@ void list<T>::splice(const_iterator pos, list& other) {
 }
 
 template <typename T>
+void list<T>::splice(const_iterator pos, list& other, const_iterator first, const_iterator last) {
+  if (other.empty() || first == last) return;
+  if (this == &other) return;
+
+  NODE* first_node = first.it;
+  NODE* after_last = last.it;
+  if (first_node == nullptr) return;
+
+  NODE* last_moved = (after_last != nullptr) ? after_last->prev : other.tail;
+  NODE* before_first = first_node->prev;
+
+  size_type moved = 0;
+  for (NODE* n = first_node; n != after_last; n = n->next) {
+    ++moved;
+  }
+
+  if (before_first) before_first->next = after_last;
+  else other.head = after_last;
+
+  if (after_last) after_last->prev = before_first;
+  else other.tail = before_first;
+
+  NODE* pos_node = pos.it;
+  if (pos_node == nullptr) {
+    if (tail) {
+      tail->next = first_node;
+      first_node->prev = tail;
+    } else {
+      head = first_node;
+      first_node->prev = nullptr;
+    }
+    tail = last_moved;
+    last_moved->next = nullptr;
+  } else {
+    NODE* before_pos = pos_node->prev;
+    if (before_pos) before_pos->next = first_node;
+    else head = first_node;
+
+    first_node->prev = before_pos;
+    last_moved->next = pos_node;
+    pos_node->prev = last_moved;
+  }
+
+  size_list += moved;
+  other.size_list -= moved;
+}
+
+template <typename T>
 void list<T>::reverse() {
-  
+  if (head == nullptr || head == tail) return;
+
+  NODE* curr = head;
+  while (curr) {
+    NODE* tmp = curr->next;
+    curr->next = curr->prev;
+    curr->prev = tmp;
+    curr = tmp;
+  }
+  NODE* tmp = head;
+  head = tail;
+  tail = tmp;
+}
+
+template <typename T>
+void list<T>::unique() {
+  if (head == nullptr || head == tail) return;
+  iterator curr = begin();
+  iterator next = curr;
+  next++;
+
+  while (next != end()) {
+    if (*curr == *next) {
+      erase(next);
+      next = curr;
+      next++;
+    } else {
+      curr++;
+      next++;
+    }
+  }
+}
+
+template <typename T>
+void list<T>::sort() {
+  if (size() <= 1) return;
+  list<T> left; 
+  list<T> right;
+
+  const list<T>& cleft = left;
+  const list<T>& cright = right;
+  const list<T>& cthis = *this;
+
+  const_iterator left_end = cthis.begin();
+  for (size_type steps = 0; steps != size()/2; steps++) left_end++;
+
+  left.splice(cleft.begin(), *this, cthis.begin(), left_end);
+  right.splice(cright.begin(), *this, left_end, cthis.end());
+
+  left.sort();
+  right.sort();
+
+  this->splice(cthis.begin(), left);
+  this->merge(right);
 }
 
 }

@@ -151,7 +151,7 @@ void RedBlackTree<Key, Value, KeyOfValue, Compare>::erase(iterator pos) {
     y->color = pos.node_->color;
   }
 
-  fix_erase(x);
+  if (y_original_color == BLACK) fix_erase(x);
   --size_;
   delete pos.node_;
 }

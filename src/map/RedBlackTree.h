@@ -28,7 +28,6 @@ class RedBlackTree {
   void transplant(Node* u, Node* v);
 
   Node* copy_tree(Node* n, Node* nil, Node* parent);
-  void swap(RedBlackTree& other);
 
   void fix_insert(Node* n);
   void fix_erase(Node* n);
@@ -55,6 +54,7 @@ class RedBlackTree {
   std::pair<iterator, bool> insert(const Value& data);
   iterator find(const Key& key);
   void erase(iterator pos);
+  void swap(RedBlackTree& other);
   void clear();
 
   Node* getRoot();

@@ -40,13 +40,14 @@ class map {
   map& operator=(map&& m);
 
   // Map Modifiers
+  void clear() { tree_.clear(); }
   std::pair<iterator, bool> insert(const value_type& value);
   std::pair<iterator, bool> insert(const Key& key, const T& value);
   std::pair<iterator, bool> insert_or_assign(const Key& key, const T& obj);
 
   iterator find(const Key& key) { return tree_.find(key); }
   void erase(iterator pos) { tree_.erase(pos); };
-  void clear() { tree_.clear(); }
+  void swap(map& other) { tree_.swap(other.tree_); }
 
   // Map Element access
   T& at(const Key& key);

@@ -26,19 +26,31 @@ class set {
 
  public:
   set() = default;
-
-  std::pair<iterator, bool> insert(const value_type& value) {
-    return tree_.insert(value);
-  };
+  set(std::initializer_list<value_type> const& items);
+  set(const set& s);
+  set(set&& s);
+  ~set() = default;
+  set& operator=(set&& s);
 
   iterator begin() { return tree_.begin(); };
   iterator end() { return tree_.end(); };
-
   const_iterator begin() const { return tree_.begin(); }
   const_iterator end() const { return tree_.end(); }
-
   const_iterator cbegin() const { return tree_.cbegin(); }
   const_iterator cend() const { return tree_.cend(); }
+
+  bool empty() const;
+  size_type size() const;
+  size_type max_size() const;
+
+  void clear();
+  std::pair<iterator, bool> insert(const value_type& value);
+  void erase(iterator pos);
+  void swap(set& other);
+  void merge(set& other);
+
+  iterator find(const Key& key);
+  bool contains(const Key& key);
 };
 
 }  // namespace s21

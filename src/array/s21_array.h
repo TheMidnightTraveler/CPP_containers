@@ -20,7 +20,7 @@ class array {
   value_type *array_ = arr_;
 
  public:
-  array() {}  // TODO: контроль на отрицательный размер массива
+  array() {}
 
   array(std::initializer_list<value_type> const &list) {
     auto p = list.begin();
@@ -30,9 +30,7 @@ class array {
   }
 
   array(const array &a) { *this = a; }
-
   array(array &&a) noexcept { *this = std::move(a); }
-
   ~array() {}
 
   array &operator=(const array &a) {
@@ -68,6 +66,7 @@ class array {
   size_type max_size() { return arrayLen_; }
 
   void swap(array &other) { std::swap(array_, other.array_); }
+
   void fill(const_reference value) {
     for (size_type i = 0; i < arrayLen_; i++) array_[i] = value;
   }

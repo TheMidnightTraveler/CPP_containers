@@ -85,14 +85,24 @@ TEST(array, move_constructor) {
 }
 
 TEST(array, assignment_operator) {
-  s21::array<int, 3> s21Array = {1, 2, 3};
-  s21::array<int, 3> s21ArrayCopy;
+  {
+    s21::array<int, 3> s21Array = {1, 2, 3};
+    s21::array<int, 3> s21ArrayCopy = s21Array;
 
-  s21ArrayCopy = s21Array;
+    EXPECT_EQ(s21ArrayCopy[0], s21Array[0]);
+    EXPECT_EQ(s21ArrayCopy[1], s21Array[1]);
+    EXPECT_EQ(s21ArrayCopy[2], s21Array[2]);
+  }
+  {
+    s21::array<int, 3> s21ArrayMove = {1, 2, 3};
+    s21::array<int, 3> s21Array = std::move(s21ArrayMove);
 
-  EXPECT_EQ(s21ArrayCopy[0], s21Array[0]);
-  EXPECT_EQ(s21ArrayCopy[1], s21Array[1]);
-  EXPECT_EQ(s21ArrayCopy[2], s21Array[2]);
+    EXPECT_TRUE(s21ArrayMove.empty());
+
+    EXPECT_EQ(s21Array[0], 1);
+    EXPECT_EQ(s21Array[1], 2);
+    EXPECT_EQ(s21Array[2], 3);
+  }
 }
 
 TEST(array, at) {

@@ -22,7 +22,7 @@ class multiset {
   using size_type = size_t;
 
  private:
-  tree_type tree_;  // = new RedBlackTree(true);
+  tree_type tree_ = {true};
 
  public:
   multiset() {}
@@ -40,10 +40,8 @@ class multiset {
     return *this;
   }
 
-  iterator begin() { return tree_.begin(); };
-  iterator end() { return tree_.end(); };
-  const_iterator begin() const { return tree_.begin(); }
-  const_iterator end() const { return tree_.end(); }
+  iterator begin() { return tree_.begin(); }
+  iterator end() { return tree_.end(); }
   const_iterator cbegin() const { return tree_.cbegin(); }
   const_iterator cend() const { return tree_.cend(); }
 
@@ -65,7 +63,7 @@ class multiset {
     size_type count = 0;
     iterator it = find(value);
     if (it != end()) {
-      while (it++.first == value) count++;
+      while (*(it++) == value) count++;
     }
     return count;
   }
@@ -73,21 +71,21 @@ class multiset {
   iterator find(const value_type &value) { return tree_.find(value); }
   bool contains(const value_type &value) { return find(value) != end(); }
 
-  std::pair<iterator, iterator> equal_range(const value_type &value){
+  std::pair<iterator, iterator> equal_range(const value_type &value) {
     iterator it = find(value), itUpper = it;
-    while (itUpper != end() || itUpper.first == value) itUpper++;
+    while (itUpper != end() && *itUpper == value) itUpper++;
     return std::pair(it, itUpper);
   }
 
   iterator lower_bound(const value_type &value) {
     iterator it = begin();
-    while (it != end() || it.first >= value) it++;
+    while (it != end() && *it < value) it++;
     return it;
   }
 
   iterator upper_bound(const value_type &value) {
     iterator it = begin();
-    while (it != end() || it.first > value) it++;
+    while (it != end() && *it <= value) it++;
     return it;
   }
 };

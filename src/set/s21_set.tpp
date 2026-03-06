@@ -1,4 +1,3 @@
-#include "s21_set.h"
 template <typename Key, typename Compare>
 s21::set<Key, Compare>::set(std::initializer_list<value_type> const& items) {
   for (auto item : items) tree_.insert(item);

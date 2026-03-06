@@ -1,3 +1,4 @@
+#pragma once
 #ifndef S21_SET_H
 #define S21_SET_H
 #include "../map/RedBlackTree.h"

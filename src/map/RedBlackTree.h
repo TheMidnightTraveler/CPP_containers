@@ -1,3 +1,4 @@
+#pragma once
 #ifndef REDBLACKTREE_H
 #define REDBLACKTREE_H
 

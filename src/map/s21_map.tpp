@@ -1,4 +1,3 @@
-#include "s21_map.h"
 template <typename Key, typename T, typename Compare>
 s21::map<Key, T, Compare>::map(std::initializer_list<value_type> const& items) {
   for (const auto& item : items) insert(item);

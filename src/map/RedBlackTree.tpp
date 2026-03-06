@@ -1,4 +1,3 @@
-#include "RedBlackTree.h"
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 struct RedBlackTree<Key, Value, KeyOfValue, Compare>::Node {
   Value data;

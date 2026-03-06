@@ -72,6 +72,9 @@ class RedBlackTree {
 
   const_iterator cbegin() const;
   const_iterator cend() const;
+
+  template <typename... Args>
+  std::vector<std::pair<iterator, bool>> insert_many(Args&&... args);
 };
 
 #include "RedBlackTree.tpp"

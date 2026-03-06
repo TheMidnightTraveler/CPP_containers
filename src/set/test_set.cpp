@@ -397,6 +397,41 @@ TEST(set, contains) {
   EXPECT_EQ(s.contains(0), s21_s.contains(0));
 }
 
+TEST(set, insert_many) {
+  {
+    s21::set<int> s;
+    auto results = s.insert_many(1, 2, 3);
+
+    EXPECT_EQ(s.size(), 3);
+    for (auto& result : results) {
+      EXPECT_TRUE(result.second);
+    }
+  }
+  {
+    s21::set<int> s({1, 2});
+    auto results = s.insert_many(2, 3);
+
+    EXPECT_EQ(s.size(), 3);
+    EXPECT_FALSE(results[0].second);
+    EXPECT_TRUE(results[1].second);
+  }
+  {
+    s21::set<int> s;
+    auto results = s.insert_many();
+
+    EXPECT_TRUE(results.empty());
+  }
+  {
+    s21::set<int> s;
+    auto results = s.insert_many(1, 1, 1);
+
+    EXPECT_EQ(s.size(), 1);
+    EXPECT_TRUE(results[0].second);
+    EXPECT_FALSE(results[1].second);
+    EXPECT_FALSE(results[2].second);
+  }
+}
+
 int main(int argc, char** argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();

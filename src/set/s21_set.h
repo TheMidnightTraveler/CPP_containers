@@ -51,6 +51,11 @@ class set {
 
   iterator find(const Key& key);
   bool contains(const Key& key);
+
+  template <typename... Args>
+  std::vector<std::pair<iterator, bool>> insert_many(Args&&... args) {
+    return tree_.insert_many(args...);
+  };
 };
 
 }  // namespace s21

@@ -489,3 +489,12 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::cend() const
     -> const_iterator {
   return end();
 }
+
+template <typename Key, typename Value, typename KeyOfValue, typename Compare>
+template <typename... Args>
+auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert_many(Args&&... args)
+    -> std::vector<std::pair<iterator, bool>> {
+  std::vector<std::pair<iterator, bool>> results;
+  (results.push_back(insert(args)), ...);
+  return results;
+}

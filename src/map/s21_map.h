@@ -71,6 +71,12 @@ class map {
 
   // Map Lookup
   bool contains(const Key& key) { return find(key) != end(); }
+
+  // Part 3
+  template <typename... Args>
+  std::vector<std::pair<iterator, bool>> insert_many(Args&&... args) {
+    return tree_.insert_many(args...);
+  }
 };
 
 #include "s21_map.tpp"

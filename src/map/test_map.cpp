@@ -453,6 +453,50 @@ TEST(map, contains) {
   EXPECT_EQ(m.contains(0), s21_m.contains(0));
 }
 
+TEST(map, insert_many) {
+  {
+    s21::map<int, char> m;
+    auto results =
+        m.insert_many(std::pair{1, 'a'}, std::pair{2, 'b'}, std::pair{3, 'c'});
+
+    EXPECT_EQ(m.size(), 3);
+    EXPECT_EQ(results.size(), 3);
+    for (auto& result : results) {
+      EXPECT_TRUE(result.second);
+    }
+  }
+  {
+    s21::map<int, char> m({{1, 'a'}, {2, 'b'}});
+    auto results = m.insert_many(std::pair{2, 'x'}, std::pair{3, 'c'});
+
+    EXPECT_EQ(m.size(), 3);
+    EXPECT_FALSE(results[0].second);
+    EXPECT_TRUE(results[1].second);
+  }
+  {
+    s21::map<int, char> m({{1, 'a'}, {2, 'b'}});
+    auto results = m.insert_many(std::pair{1, 'x'}, std::pair{2, 'y'});
+
+    EXPECT_EQ(m.size(), 2);
+    EXPECT_FALSE(results[0].second);
+    EXPECT_FALSE(results[1].second);
+  }
+  {
+    s21::map<int, char> m;
+    auto results = m.insert_many(std::pair{1, 'a'});
+
+    EXPECT_EQ(m.size(), 1u);
+    EXPECT_TRUE(results[0].second);
+  }
+  {
+    s21::map<int, char> m;
+    auto results = m.insert_many();
+
+    EXPECT_EQ(m.size(), 0u);
+    EXPECT_TRUE(results.empty());
+  }
+}
+
 int main(int argc, char** argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();

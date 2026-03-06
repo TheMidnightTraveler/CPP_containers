@@ -1,3 +1,10 @@
+#ifndef S21_REDBLACKTREE_TPP
+#define S21_REDBLACKTREE_TPP
+
+#define S21_REDBLACKTREE_TPP_CONTEXT
+#include "RedBlackTree.h"
+#undef S21_REDBLACKTREE_TPP_CONTEXT
+
 template <typename Key, typename Value, typename KeyOfValue, typename Compare>
 struct RedBlackTree<Key, Value, KeyOfValue, Compare>::Node {
   Value data;
@@ -497,3 +504,5 @@ auto RedBlackTree<Key, Value, KeyOfValue, Compare>::insert_many(Args&&... args)
   (results.push_back(insert(args)), ...);
   return results;
 }
+
+#endif  // S21_REDBLACKTREE_TPP

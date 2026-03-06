@@ -1,3 +1,10 @@
+#ifndef S21_SET_TPP
+#define S21_SET_TPP
+
+#define S21_SET_TPP_CONTEXT
+#include "s21_set.h"
+#undef S21_SET_TPP_CONTEXT
+
 template <typename Key, typename Compare>
 s21::set<Key, Compare>::set(std::initializer_list<value_type> const& items) {
   for (auto item : items) tree_.insert(item);
@@ -71,3 +78,5 @@ template <typename Key, typename Compare>
 bool s21::set<Key, Compare>::contains(const Key& key) {
   return tree_.find(key) != end();
 }
+
+#endif  // S21_SET_TPP

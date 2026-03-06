@@ -1,3 +1,10 @@
+#ifndef S21_MAP_TPP
+#define S21_MAP_TPP
+
+#define S21_MAP_TPP_CONTEXT
+#include "s21_map.h"
+#undef S21_MAP_TPP_CONTEXT
+
 template <typename Key, typename T, typename Compare>
 s21::map<Key, T, Compare>::map(std::initializer_list<value_type> const& items) {
   for (const auto& item : items) insert(item);
@@ -61,3 +68,5 @@ T& s21::map<Key, T, Compare>::operator[](const Key& key) {
   }
   return it->second;
 }
+
+#endif  // S21_MAP_TPP

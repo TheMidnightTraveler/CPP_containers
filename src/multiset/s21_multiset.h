@@ -2,6 +2,7 @@
 #define S21_MULTISET_H
 
 #include "../map/RedBlackTree.h"
+#include "../vecctor/s21_vector.h"
 
 namespace s21 {
 
@@ -87,6 +88,13 @@ class multiset {
     iterator it = begin();
     while (it != end() && *it <= value) it++;
     return it;
+  }
+
+  template <typename... Args>
+  s21::vector<iterator> insert_many(Args &&...args) {
+    s21::vector<iterator> v;
+    for (auto &arg : {args...}) v.push_back(insert(arg));
+    return std::move(v);
   }
 };
 

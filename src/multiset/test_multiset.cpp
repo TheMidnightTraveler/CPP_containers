@@ -237,6 +237,20 @@ TEST(multiset, upper_bound) {
   EXPECT_EQ(*ms.upper_bound(42), *s21ms.upper_bound(42));
 }
 
+TEST(multiset, insert_many) {
+  s21::multiset<int> s21ms = {1, 2, 3};
+
+  EXPECT_EQ(s21ms.insert_many(4, 5, 6).size(), 3);
+  EXPECT_EQ(s21ms.size(), 6);
+
+  EXPECT_EQ(*((s21ms.insert_many(7, 8, 9))[0]), 7);
+  EXPECT_EQ(*((s21ms.insert_many(13, 42, 777))[2]), 777);
+
+  EXPECT_EQ(*s21ms.find(4), 4);
+  EXPECT_EQ(*s21ms.find(5), 5);
+  EXPECT_EQ(*s21ms.find(6), 6);
+}
+
 int main(int argc, char** argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();

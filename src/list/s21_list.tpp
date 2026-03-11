@@ -1,5 +1,5 @@
-#ifndef S21_LIST_TPP
-#define S21_LIST_TPP
+#ifndef S21_LIST_TPP_CONTEXT
+#define S21_LIST_TPP_CONTEXT
 
 #include <limits>
 #include <stdexcept>
@@ -9,7 +9,8 @@
 
 namespace s21 {
 template <typename T>
-list<T>::iterator::iterator(NODE* node) : it(node){};
+list<T>::iterator::iterator(NODE* node, list<T>* container)
+    : it(node), owner(container){};
 
 template <typename T>
 T& list<T>::iterator::operator*() {
@@ -36,35 +37,39 @@ typename list<T>::iterator list<T>::iterator::operator++(int) {
 
 template <typename T>
 typename list<T>::iterator& list<T>::iterator::operator--() {
-  if (it) it = it->prev;
+  if (it) {
+    it = it->prev;
+  } else if (owner) {
+    it = owner->tail;
+  }
   return *this;
 }
 
 template <typename T>
 typename list<T>::iterator list<T>::iterator::operator--(int) {
   iterator temp = *this;
-  if (it) --(*this);
+  --(*this);
   return temp;
 }
 
 template <typename T>
 typename list<T>::iterator list<T>::begin() {
-  return iterator(head);
+  return iterator(head, this);
 }
 
 template <typename T>
 typename list<T>::iterator list<T>::end() {
-  return iterator(nullptr);
+  return iterator(nullptr, this);
 }
 
 template <typename T>
 typename list<T>::const_iterator list<T>::begin() const {
-  return const_iterator(head);
+  return const_iterator(head, this);
 }
 
 template <typename T>
 typename list<T>::const_iterator list<T>::end() const {
-  return const_iterator(nullptr);
+  return const_iterator(nullptr, this);
 }
 
 template <typename T>
@@ -80,7 +85,12 @@ bool list<T>::iterator::operator!=(
 }
 
 template <typename T>
-list<T>::const_iterator::const_iterator(NODE* node) : it(node){};
+list<T>::const_iterator::const_iterator(NODE* node, const list<T>* container)
+    : it(node), owner(container){};
+
+template <typename T>
+list<T>::const_iterator::const_iterator(const iterator& other)
+    : it(other.it), owner(other.owner){};
 
 template <typename T>
 const T& list<T>::const_iterator::operator*() const {
@@ -107,14 +117,18 @@ typename list<T>::const_iterator list<T>::const_iterator::operator++(int) {
 
 template <typename T>
 typename list<T>::const_iterator& list<T>::const_iterator::operator--() {
-  if (it) it = it->prev;
+  if (it) {
+    it = it->prev;
+  } else if (owner) {
+    it = owner->tail;
+  }
   return *this;
 }
 
 template <typename T>
 typename list<T>::const_iterator list<T>::const_iterator::operator--(int) {
   const_iterator temp = *this;
-  if (it) --(*this);
+  --(*this);
   return temp;
 }
 
@@ -258,7 +272,7 @@ typename list<T>::iterator list<T>::insert(iterator pos, const_reference value) 
   // Увеличивается счётчик элементов после успешной вставки.
   size_list++;
   // Возвращается итератор на вставленный узел.
-  return iterator(new_el);
+  return iterator(new_el, this);
 }
 
 template <typename T>
@@ -547,4 +561,4 @@ void list<T>::sort() {
 
 }
 
-#endif  // S21_LIST_TPP
+#endif  // S21_LIST_TPP_CONTEXT

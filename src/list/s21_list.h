@@ -1,5 +1,5 @@
-#ifndef S21_LIST_H
-#define S21_LIST_H
+#ifndef S21_LIST_H_CONTEXT
+#define S21_LIST_H_CONTEXT
 
 #include <cstddef>
 #include <initializer_list>
@@ -28,8 +28,9 @@ class list {
             friend class list<T>;
             private:
                 NODE *it;
+                list<T> *owner;
             public:
-                iterator(NODE *node = nullptr);
+                iterator(NODE *node = nullptr, list<T> *container = nullptr);
                 T& operator*();
                 T* operator->();
                 iterator& operator++();
@@ -44,8 +45,10 @@ class list {
             friend class list<T>;
             private:
                 NODE *it;
+                const list<T> *owner;
             public:
-                const_iterator(NODE *node = nullptr);
+                const_iterator(NODE *node = nullptr, const list<T> *container = nullptr);
+                const_iterator(const iterator& other);
                 const T& operator*() const;
                 const T* operator->() const;
                 const_iterator& operator++();

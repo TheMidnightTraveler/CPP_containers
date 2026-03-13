@@ -146,7 +146,7 @@ bool list<T>::const_iterator::operator!=(
 
 template <typename T>
 typename list<T>::const_reference list<T>::front() const {
-  if (head == nullptr){
+  if (head == nullptr) {
     throw std::out_of_range("list::front(): list is empty");
   }
   return head->data;
@@ -154,7 +154,7 @@ typename list<T>::const_reference list<T>::front() const {
 
 template <typename T>
 typename list<T>::const_reference list<T>::back() const {
-  if (tail == nullptr){
+  if (tail == nullptr) {
     throw std::out_of_range("list::back(): list is empty");
   }
   return tail->data;
@@ -169,7 +169,6 @@ template <typename T>
 typename list<T>::size_type list<T>::size() {
   return size_list;
 }
-
 
 template <typename T>
 typename list<T>::size_type list<T>::max_size() {
@@ -239,9 +238,11 @@ void list<T>::clear() {
 }
 
 template <typename T>
-typename list<T>::iterator list<T>::insert(iterator pos, const_reference value) {
+typename list<T>::iterator list<T>::insert(iterator pos,
+                                           const_reference value) {
   // Проверяется, не достигнут ли максимально допустимый размер списка.
-  if (size_list >= max_size()) throw std::length_error("list::insert(): max_size exceeded");
+  if (size_list >= max_size())
+    throw std::length_error("list::insert(): max_size exceeded");
 
   // Создаётся новый узел с переданным значением.
   NODE* new_el = new NODE(value);
@@ -261,12 +262,16 @@ typename list<T>::iterator list<T>::insert(iterator pos, const_reference value) 
     new_el->next = curr;
 
     // Обновляется левая связь: либо next у предыдущего узла, либо head.
-    if (prev) prev->next = new_el;
-    else head = new_el;
+    if (prev)
+      prev->next = new_el;
+    else
+      head = new_el;
 
     // Обновляется правая связь: либо prev у текущего узла, либо tail.
-    if (curr) curr->prev = new_el;
-    else tail = new_el;
+    if (curr)
+      curr->prev = new_el;
+    else
+      tail = new_el;
   }
 
   // Увеличивается счётчик элементов после успешной вставки.
@@ -278,24 +283,30 @@ typename list<T>::iterator list<T>::insert(iterator pos, const_reference value) 
 template <typename T>
 void list<T>::erase(iterator pos) {
   if (head == nullptr) throw std::out_of_range("list::erase(): list is empty");
-  if (pos == end()) throw std::logic_error("list::erase(): cannot erase end() iterator");
+  if (pos == end())
+    throw std::logic_error("list::erase(): cannot erase end() iterator");
   NODE* curr = pos.it;
   NODE* prev = curr->prev;
   NODE* next = curr->next;
 
-  if (prev) prev->next = next;
-  else head = next;
+  if (prev)
+    prev->next = next;
+  else
+    head = next;
 
-  if (next) next->prev = prev;
-  else tail = prev;
-   
+  if (next)
+    next->prev = prev;
+  else
+    tail = prev;
+
   delete curr;
   size_list--;
 }
 
 template <typename T>
 void list<T>::push_back(const_reference value) {
-  if (size_list >= max_size()) throw std::length_error("list::push_back(): max_size exceeded");
+  if (size_list >= max_size())
+    throw std::length_error("list::push_back(): max_size exceeded");
 
   NODE* new_el = new NODE(value);
 
@@ -311,7 +322,8 @@ void list<T>::push_back(const_reference value) {
 
 template <typename T>
 void list<T>::pop_back() {
-  if (head == nullptr) throw std::out_of_range("list::pop_back(): list is empty");
+  if (head == nullptr)
+    throw std::out_of_range("list::pop_back(): list is empty");
 
   NODE* old_tail = tail;
   if (head == tail) {
@@ -326,7 +338,8 @@ void list<T>::pop_back() {
 
 template <typename T>
 void list<T>::push_front(const_reference value) {
-  if (size_list >= max_size()) throw std::length_error("list::push_front(): max_size exceeded");
+  if (size_list >= max_size())
+    throw std::length_error("list::push_front(): max_size exceeded");
 
   NODE* new_el = new NODE(value);
 
@@ -339,12 +352,12 @@ void list<T>::push_front(const_reference value) {
   }
 
   size_list++;
-
 }
 
 template <typename T>
 void list<T>::pop_front() {
-  if (head == nullptr) throw std::out_of_range("list::pop_front(): list is empty");
+  if (head == nullptr)
+    throw std::out_of_range("list::pop_front(): list is empty");
 
   NODE* old_head = head;
   if (head == tail) {
@@ -358,7 +371,7 @@ void list<T>::pop_front() {
 }
 
 template <typename T>
-void list<T>::swap(list &other) {
+void list<T>::swap(list& other) {
   NODE* tmp_head = other.head;
   NODE* tmp_tail = other.tail;
   size_type tmp_size = other.size_list;
@@ -371,17 +384,18 @@ void list<T>::swap(list &other) {
 }
 
 template <typename T>
-void list<T>::merge(list &other) {
+void list<T>::merge(list& other) {
   if (this == &other || other.empty()) return;
 
   NODE* curr = head;
 
   while (other.head) {
-
     NODE* curr_other = other.head;
     other.head = curr_other->next;
-    if (curr_other->next) curr_other->next->prev = nullptr;
-    else other.tail = nullptr;
+    if (curr_other->next)
+      curr_other->next->prev = nullptr;
+    else
+      other.tail = nullptr;
 
     curr_other->next = nullptr;
     curr_other->prev = nullptr;
@@ -395,7 +409,8 @@ void list<T>::merge(list &other) {
       if (tail) {
         tail->next = curr_other;
         tail = curr_other;
-      } else head = tail = curr_other;
+      } else
+        head = tail = curr_other;
     } else {
       NODE* prev = curr->prev;
 
@@ -404,14 +419,14 @@ void list<T>::merge(list &other) {
 
       curr->prev = curr_other;
 
-      if (prev) prev->next = curr_other;
-      else head = curr_other;
+      if (prev)
+        prev->next = curr_other;
+      else
+        head = curr_other;
     }
     size_list++;
-
   }
 }
-
 
 template <typename T>
 void list<T>::splice(const_iterator pos, list& other) {
@@ -420,11 +435,12 @@ void list<T>::splice(const_iterator pos, list& other) {
   NODE* curr = pos.it;
 
   while (other.head) {
-
     NODE* curr_other = other.head;
     other.head = curr_other->next;
-    if (curr_other->next) curr_other->next->prev = nullptr;
-    else other.tail = nullptr;
+    if (curr_other->next)
+      curr_other->next->prev = nullptr;
+    else
+      other.tail = nullptr;
 
     curr_other->next = nullptr;
     curr_other->prev = nullptr;
@@ -437,7 +453,8 @@ void list<T>::splice(const_iterator pos, list& other) {
       if (tail) {
         tail->next = curr_other;
         tail = curr_other;
-      } else head = tail = curr_other;
+      } else
+        head = tail = curr_other;
     } else {
       NODE* prev = curr->prev;
 
@@ -446,15 +463,18 @@ void list<T>::splice(const_iterator pos, list& other) {
 
       curr->prev = curr_other;
 
-      if (prev) prev->next = curr_other;
-      else head = curr_other;
+      if (prev)
+        prev->next = curr_other;
+      else
+        head = curr_other;
     }
     size_list++;
   }
 }
 
 template <typename T>
-void list<T>::splice(const_iterator pos, list& other, const_iterator first, const_iterator last) {
+void list<T>::splice(const_iterator pos, list& other, const_iterator first,
+                     const_iterator last) {
   if (other.empty() || first == last) return;
   if (this == &other) return;
 
@@ -470,11 +490,15 @@ void list<T>::splice(const_iterator pos, list& other, const_iterator first, cons
     ++moved;
   }
 
-  if (before_first) before_first->next = after_last;
-  else other.head = after_last;
+  if (before_first)
+    before_first->next = after_last;
+  else
+    other.head = after_last;
 
-  if (after_last) after_last->prev = before_first;
-  else other.tail = before_first;
+  if (after_last)
+    after_last->prev = before_first;
+  else
+    other.tail = before_first;
 
   NODE* pos_node = pos.it;
   if (pos_node == nullptr) {
@@ -489,8 +513,10 @@ void list<T>::splice(const_iterator pos, list& other, const_iterator first, cons
     last_moved->next = nullptr;
   } else {
     NODE* before_pos = pos_node->prev;
-    if (before_pos) before_pos->next = first_node;
-    else head = first_node;
+    if (before_pos)
+      before_pos->next = first_node;
+    else
+      head = first_node;
 
     first_node->prev = before_pos;
     last_moved->next = pos_node;
@@ -539,7 +565,7 @@ void list<T>::unique() {
 template <typename T>
 void list<T>::sort() {
   if (size() <= 1) return;
-  list<T> left; 
+  list<T> left;
   list<T> right;
 
   const list<T>& cleft = left;
@@ -547,7 +573,7 @@ void list<T>::sort() {
   const list<T>& cthis = *this;
 
   const_iterator left_end = cthis.begin();
-  for (size_type steps = 0; steps != size()/2; steps++) left_end++;
+  for (size_type steps = 0; steps != size() / 2; steps++) left_end++;
 
   left.splice(cleft.begin(), *this, cthis.begin(), left_end);
   right.splice(cright.begin(), *this, left_end, cthis.end());
@@ -559,6 +585,6 @@ void list<T>::sort() {
   this->merge(right);
 }
 
-}
+}  // namespace s21
 
 #endif  // S21_LIST_TPP_CONTEXT

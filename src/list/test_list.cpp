@@ -29,7 +29,8 @@ TEST(ListCtor, Default) {
 }
 
 TEST(ListCtor, Sized) {
-  // Тест на конструктор с размером: вход n=4, ожидается 4 элемента со значением 0.
+  // Тест на конструктор с размером: вход n=4, ожидается 4 элемента со значением
+  // 0.
   s21::list<int> l(4);
   EXPECT_EQ(l.size(), 4U);
   ExpectListEq(l, {0, 0, 0, 0});
@@ -43,14 +44,16 @@ TEST(ListCtor, SizedZero) {
 }
 
 TEST(ListCtor, InitializerList) {
-  // Тест на initializer_list конструктор: вход {1,2,3}, ожидается тот же порядок и size = 3.
+  // Тест на initializer_list конструктор: вход {1,2,3}, ожидается тот же
+  // порядок и size = 3.
   s21::list<int> l{1, 2, 3};
   EXPECT_EQ(l.size(), 3U);
   ExpectListEq(l, {1, 2, 3});
 }
 
 TEST(ListCtor, Copy) {
-  // Тест на copy-конструктор: копия не должна зависеть от последующих изменений оригинала.
+  // Тест на copy-конструктор: копия не должна зависеть от последующих изменений
+  // оригинала.
   s21::list<int> a{1, 2, 3};
   s21::list<int> b(a);
   a.push_back(4);
@@ -67,7 +70,8 @@ TEST(ListCtor, CopyEmpty) {
 }
 
 TEST(ListCtor, Move) {
-  // Тест на move-конструктор: данные переходят в новый список, исходный становится пустым.
+  // Тест на move-конструктор: данные переходят в новый список, исходный
+  // становится пустым.
   s21::list<int> a{5, 6, 7};
   s21::list<int> b(std::move(a));
   ExpectListEq(b, {5, 6, 7});
@@ -83,7 +87,8 @@ TEST(ListCtor, MoveEmpty) {
 }
 
 TEST(ListAssign, MoveAssignmentBasic) {
-  // Тест на move-оператор=: содержимое переносится, целевой список получает элементы.
+  // Тест на move-оператор=: содержимое переносится, целевой список получает
+  // элементы.
   s21::list<int> src{1, 2, 3};
   s21::list<int> dst{9, 9};
   dst = std::move(src);
@@ -101,7 +106,8 @@ TEST(ListAssign, MoveAssignmentToEmpty) {
 }
 
 TEST(ListAssign, MoveAssignmentFromEmptySource) {
-  // Крайний случай move-оператора=: присваивание из пустого источника очищает целевой список.
+  // Крайний случай move-оператора=: присваивание из пустого источника очищает
+  // целевой список.
   s21::list<int> src;
   s21::list<int> dst{4, 5, 6};
   dst = std::move(src);
@@ -110,7 +116,8 @@ TEST(ListAssign, MoveAssignmentFromEmptySource) {
 }
 
 TEST(ListIterators, BeginEndOnEmptyAndNonEmpty) {
-  // Тест begin/end: в пустом списке begin==end, в непустом begin указывает на первый элемент.
+  // Тест begin/end: в пустом списке begin==end, в непустом begin указывает на
+  // первый элемент.
   s21::list<int> e;
   EXPECT_TRUE(e.begin() == e.end());
 
@@ -120,7 +127,8 @@ TEST(ListIterators, BeginEndOnEmptyAndNonEmpty) {
 }
 
 TEST(ListIterators, ConstBeginEndOnEmptyAndNonEmpty) {
-  // Тест const begin/end: проверка корректности для пустого и непустого списков.
+  // Тест const begin/end: проверка корректности для пустого и непустого
+  // списков.
   const s21::list<int> e;
   EXPECT_TRUE(e.begin() == e.end());
 
@@ -145,7 +153,8 @@ TEST(ListCapacity, EmptyAndSizeTransitions) {
 }
 
 TEST(ListCapacity, MaxSizeIsPositiveAndStable) {
-  // Тест max_size: значение должно быть положительным и не меняться между вызовами.
+  // Тест max_size: значение должно быть положительным и не меняться между
+  // вызовами.
   s21::list<int> l;
   auto m1 = l.max_size();
   auto m2 = l.max_size();
@@ -165,7 +174,8 @@ TEST(ListAccess, FrontBackAndThrows) {
 }
 
 TEST(ListModifiers, PushPopBack) {
-  // Тест на push_back/pop_back: проверяется порядок, очистка и исключение на пустом списке.
+  // Тест на push_back/pop_back: проверяется порядок, очистка и исключение на
+  // пустом списке.
   s21::list<int> l;
   l.push_back(1);
   l.push_back(2);
@@ -181,7 +191,8 @@ TEST(ListModifiers, PushPopBack) {
 }
 
 TEST(ListModifiers, PushPopFront) {
-  // Тест на push_front/pop_front: проверяется порядок, очистка и исключение на пустом списке.
+  // Тест на push_front/pop_front: проверяется порядок, очистка и исключение на
+  // пустом списке.
   s21::list<int> l;
   l.push_front(2);
   l.push_front(1);
@@ -228,7 +239,8 @@ TEST(ListModifiers, InsertBeforeBegin) {
 }
 
 TEST(ListModifiers, EraseCasesAndThrows) {
-  // Тест на erase для начала/середины/конца и на исключения при некорректном удалении.
+  // Тест на erase для начала/середины/конца и на исключения при некорректном
+  // удалении.
   s21::list<int> l{1, 2, 3, 4};
 
   auto it = l.begin();
@@ -251,7 +263,8 @@ TEST(ListModifiers, EraseCasesAndThrows) {
 }
 
 TEST(ListModifiers, EraseSingleElement) {
-  // Крайний случай erase: удаление единственного элемента должно делать список пустым.
+  // Крайний случай erase: удаление единственного элемента должно делать список
+  // пустым.
   s21::list<int> l{7};
   l.erase(l.begin());
   EXPECT_TRUE(l.empty());
@@ -285,7 +298,8 @@ TEST(ListModifiers, SwapWithEmpty) {
 }
 
 TEST(ListAlgorithms, MergeSorted) {
-  // Тест на merge отсортированных списков: ожидается объединённый отсортированный список и пустой второй.
+  // Тест на merge отсортированных списков: ожидается объединённый
+  // отсортированный список и пустой второй.
   s21::list<int> a{1, 3, 5};
   s21::list<int> b{2, 4, 6};
   a.merge(b);
@@ -303,7 +317,8 @@ TEST(ListAlgorithms, MergeWithEmptyOther) {
 }
 
 TEST(ListAlgorithms, MergeIntoEmptyThis) {
-  // Крайний случай merge: первый список пустой, элементы полностью переезжают из второго.
+  // Крайний случай merge: первый список пустой, элементы полностью переезжают
+  // из второго.
   s21::list<int> a;
   s21::list<int> b{1, 2, 3};
   a.merge(b);
@@ -321,7 +336,8 @@ TEST(ListAlgorithms, MergeWithDuplicates) {
 }
 
 TEST(ListAlgorithms, SpliceWhole) {
-  // Тест на splice всего списка: элементы второго вставляются в позицию первого, второй становится пустым.
+  // Тест на splice всего списка: элементы второго вставляются в позицию
+  // первого, второй становится пустым.
   s21::list<int> a{1, 4};
   s21::list<int> b{2, 3};
 
@@ -359,17 +375,18 @@ TEST(ListAlgorithms, SpliceWholeIntoEmpty) {
 }
 
 TEST(ListAlgorithms, SpliceRange) {
-  // Тест на splice диапазона [first,last): перенос {2,3} в другой список с сохранением порядка.
+  // Тест на splice диапазона [first,last): перенос {2,3} в другой список с
+  // сохранением порядка.
   s21::list<int> dst{100};
   s21::list<int> src{1, 2, 3, 4, 5};
 
   const s21::list<int>& cdst = dst;
   const s21::list<int>& csrc = src;
   auto first = csrc.begin();
-  ++first;               // 2
+  ++first;  // 2
   auto last = first;
   ++last;
-  ++last;                // points to 4, range is [2, 4) => 2,3
+  ++last;  // points to 4, range is [2, 4) => 2,3
 
   dst.splice(cdst.begin(), src, first, last);
 
@@ -378,7 +395,8 @@ TEST(ListAlgorithms, SpliceRange) {
 }
 
 TEST(ListAlgorithms, SpliceRangeNoOpWhenFirstEqualsLast) {
-  // Крайний случай splice диапазона: пустой диапазон [first, first) не меняет списки.
+  // Крайний случай splice диапазона: пустой диапазон [first, first) не меняет
+  // списки.
   s21::list<int> dst{10};
   s21::list<int> src{1, 2, 3};
 
@@ -421,14 +439,16 @@ TEST(ListAlgorithms, ReverseEdgeCases) {
 }
 
 TEST(ListAlgorithms, UniqueAdjacentOnly) {
-  // Тест на unique: удаляются только соседние дубликаты, несоседние сохраняются.
+  // Тест на unique: удаляются только соседние дубликаты, несоседние
+  // сохраняются.
   s21::list<int> l{1, 1, 2, 2, 2, 3, 1, 1};
   l.unique();
   ExpectListEq(l, {1, 2, 3, 1});
 }
 
 TEST(ListAlgorithms, UniqueOnEmptyAndSingle) {
-  // Крайние случаи unique: пустой и одноэлементный списки остаются без изменений.
+  // Крайние случаи unique: пустой и одноэлементный списки остаются без
+  // изменений.
   s21::list<int> e;
   e.unique();
   EXPECT_TRUE(e.empty());

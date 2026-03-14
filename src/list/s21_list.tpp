@@ -1,8 +1,9 @@
 #ifndef S21_LIST_TPP_CONTEXT
 #define S21_LIST_TPP_CONTEXT
 
-#include <limits>
-#include <stdexcept>
+#include <limits>     // std::numeric_limits
+#include <stdexcept>  // std::out_of_range, std::length_error, std::logic_error
+#include <utility>    // std::move, std::forward
 #define S21_LIST_TPP_CONTEXT
 #include "s21_list.h"
 #undef S21_LIST_TPP_CONTEXT
@@ -583,6 +584,41 @@ void list<T>::sort() {
 
   this->splice(cthis.begin(), left);
   this->merge(right);
+}
+
+template <typename T>
+template <typename... Args>
+typename list<T>::iterator list<T>::insert_many(const_iterator pos,
+                                                Args&&... args) {
+  iterator it(pos.it, this);
+  iterator first = it;
+  bool inserted = false;
+
+  value_type tmp[] = {value_type{std::forward<Args>(args)}...};
+
+  for (size_type i = 0; i < sizeof...(Args); i++) {
+    iterator curr = insert(it, tmp[i]);
+    if (!inserted) {
+      first = curr;
+      inserted = true;
+    }
+    it = curr;
+    it++;
+  }
+
+  return inserted ? first : iterator(pos.it, this);
+}
+
+template <typename T>
+template <typename... Args>
+void list<T>::insert_many_back(Args&&... args) {
+  (push_back(std::forward<Args>(args)), ...);
+}
+
+template <typename T>
+template <typename... Args>
+void list<T>::insert_many_front(Args&&... args) {
+  (push_front(std::forward<Args>(args)), ...);
 }
 
 }  // namespace s21

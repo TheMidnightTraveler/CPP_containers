@@ -385,6 +385,86 @@ TEST(VectorModifiers, EraseInvalidIteratorThrows) {
   EXPECT_THROW(v.erase(bad), std::out_of_range);
 }
 
+// Тест insert_many в начало: порядок вставляемых элементов должен сохраняться.
+TEST(VectorModifiers, InsertManyAtBegin) {
+  s21::vector<int> v{10, 20};
+  auto it = v.insert_many(v.begin(), 1, 2, 3);
+  EXPECT_EQ(*it, 1);
+  ExpectVectorEq(v, {1, 2, 3, 10, 20});
+}
+
+// Тест insert_many в середину вектора.
+TEST(VectorModifiers, InsertManyAtMiddle) {
+  s21::vector<int> v{1, 4};
+  auto pos = v.begin();
+  ++pos;
+  auto it = v.insert_many(pos, 2, 3);
+  EXPECT_EQ(*it, 2);
+  ExpectVectorEq(v, {1, 2, 3, 4});
+}
+
+// Тест insert_many в конец через end().
+TEST(VectorModifiers, InsertManyAtEnd) {
+  s21::vector<int> v{1, 2};
+  auto it = v.insert_many(v.end(), 3, 4, 5);
+  EXPECT_EQ(*it, 3);
+  ExpectVectorEq(v, {1, 2, 3, 4, 5});
+}
+
+// Крайний случай insert_many: пустой набор аргументов не меняет контейнер.
+TEST(VectorModifiers, InsertManyNoArgs) {
+  s21::vector<int> v{7, 8};
+  auto pos = v.begin();
+  ++pos;
+  auto it = v.insert_many(pos);
+  EXPECT_EQ(*it, 8);
+  ExpectVectorEq(v, {7, 8});
+}
+
+// Крайний случай insert_many: вставка в пустой вектор через end().
+TEST(VectorModifiers, InsertManyIntoEmpty) {
+  s21::vector<int> v;
+  auto it = v.insert_many(v.end(), 11, 12);
+  EXPECT_EQ(*it, 11);
+  ExpectVectorEq(v, {11, 12});
+}
+
+// Тест insert_many_back: элементы добавляются в хвост в исходном порядке.
+TEST(VectorModifiers, InsertManyBackBasic) {
+  s21::vector<int> v{1};
+  v.insert_many_back(2, 3, 4);
+  ExpectVectorEq(v, {1, 2, 3, 4});
+}
+
+// Крайний случай insert_many_back: вставка в пустой вектор.
+TEST(VectorModifiers, InsertManyBackIntoEmpty) {
+  s21::vector<int> v;
+  v.insert_many_back(5, 6);
+  ExpectVectorEq(v, {5, 6});
+}
+
+// Тест insert_many_back с одним аргументом.
+TEST(VectorModifiers, InsertManyBackSingleArg) {
+  s21::vector<int> v{1, 2};
+  v.insert_many_back(3);
+  ExpectVectorEq(v, {1, 2, 3});
+}
+
+// Крайний случай insert_many_back: пустой набор аргументов.
+TEST(VectorModifiers, InsertManyBackNoArgs) {
+  s21::vector<int> v{1, 2};
+  v.insert_many_back();
+  ExpectVectorEq(v, {1, 2});
+}
+
+// Тест insert_many_back после clear().
+TEST(VectorModifiers, InsertManyBackAfterClear) {
+  s21::vector<int> v{1, 2, 3};
+  v.clear();
+  v.insert_many_back(9, 10);
+  ExpectVectorEq(v, {9, 10});
+}
+
 // Тест swap двух непустых векторов: содержимое и метаданные меняются местами.
 TEST(VectorModifiers, SwapBasic) {
   s21::vector<int> a{1, 2};

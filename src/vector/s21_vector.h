@@ -1,8 +1,8 @@
 #ifndef S21_VECTOR_H_CONTEXT
 #define S21_VECTOR_H_CONTEXT
 
-#include <cstddef>
-#include <initializer_list>
+#include <cstddef>           // std::size_t
+#include <initializer_list>  // std::initializer_list
 
 namespace s21 {
 template <typename T>
@@ -27,6 +27,7 @@ class vector {
 
    public:
     iterator(T* ptr = nullptr);
+    iterator(const T* ptr);
     T& operator*();
     T* operator->();
     iterator& operator++();
@@ -89,6 +90,12 @@ class vector {
   void push_back(const_reference value);
   void pop_back();
   void swap(vector& other);
+
+  template <typename... Args>
+  iterator insert_many(const_iterator pos, Args&&... args);
+
+  template <typename... Args>
+  void insert_many_back(Args&&... args);
 };
 
 }  // namespace s21

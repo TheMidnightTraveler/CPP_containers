@@ -1,8 +1,8 @@
 #ifndef S21_LIST_H_CONTEXT
 #define S21_LIST_H_CONTEXT
 
-#include <cstddef>
-#include <initializer_list>
+#include <cstddef>           // std::size_t
+#include <initializer_list>  // std::initializer_list
 
 namespace s21 {
 template <typename T>
@@ -99,6 +99,15 @@ class list {
   void reverse();
   void unique();
   void sort();
+
+  template <typename... Args>
+  iterator insert_many(const_iterator pos, Args&&... args);
+
+  template <typename... Args>
+  void insert_many_back(Args&&... args);
+
+  template <typename... Args>
+  void insert_many_front(Args&&... args);
 };
 
 }  // namespace s21

@@ -297,6 +297,124 @@ TEST(ListModifiers, SwapWithEmpty) {
   ExpectListEq(b, {1, 2, 3});
 }
 
+TEST(ListModifiers, InsertManyAtBegin) {
+  // Тест insert_many в начало: порядок вставляемых элементов должен
+  // сохраняться.
+  s21::list<int> l{10, 20};
+  auto it = l.insert_many(l.begin(), 1, 2, 3);
+  EXPECT_EQ(*it, 1);
+  ExpectListEq(l, {1, 2, 3, 10, 20});
+}
+
+TEST(ListModifiers, InsertManyAtMiddle) {
+  // Тест insert_many в середину списка.
+  s21::list<int> l{1, 4};
+  auto pos = l.begin();
+  ++pos;
+  auto it = l.insert_many(pos, 2, 3);
+  EXPECT_EQ(*it, 2);
+  ExpectListEq(l, {1, 2, 3, 4});
+}
+
+TEST(ListModifiers, InsertManyAtEnd) {
+  // Тест insert_many в конец через end().
+  s21::list<int> l{1, 2};
+  auto it = l.insert_many(l.end(), 3, 4, 5);
+  EXPECT_EQ(*it, 3);
+  ExpectListEq(l, {1, 2, 3, 4, 5});
+}
+
+TEST(ListModifiers, InsertManyEmptyArgsNoOp) {
+  // Крайний случай insert_many: пустой набор аргументов не меняет список.
+  s21::list<int> l{7, 8};
+  auto pos = l.begin();
+  ++pos;
+  auto it = l.insert_many(pos);
+  EXPECT_EQ(*it, 8);
+  ExpectListEq(l, {7, 8});
+}
+
+TEST(ListModifiers, InsertManyIntoEmptyAtEnd) {
+  // Крайний случай insert_many: вставка в пустой список через end().
+  s21::list<int> l;
+  auto it = l.insert_many(l.end(), 11, 12);
+  EXPECT_EQ(*it, 11);
+  ExpectListEq(l, {11, 12});
+}
+
+TEST(ListModifiers, InsertManyBackBasic) {
+  // Тест insert_many_back: элементы добавляются в хвост в исходном порядке.
+  s21::list<int> l{1};
+  l.insert_many_back(2, 3, 4);
+  ExpectListEq(l, {1, 2, 3, 4});
+}
+
+TEST(ListModifiers, InsertManyBackIntoEmpty) {
+  // Крайний случай insert_many_back: вставка в пустой список.
+  s21::list<int> l;
+  l.insert_many_back(5, 6);
+  ExpectListEq(l, {5, 6});
+}
+
+TEST(ListModifiers, InsertManyBackSingleArg) {
+  // Тест insert_many_back с одним аргументом.
+  s21::list<int> l{1, 2};
+  l.insert_many_back(3);
+  ExpectListEq(l, {1, 2, 3});
+}
+
+TEST(ListModifiers, InsertManyBackNoArgs) {
+  // Крайний случай insert_many_back: пустой набор аргументов.
+  s21::list<int> l{1, 2};
+  l.insert_many_back();
+  ExpectListEq(l, {1, 2});
+}
+
+TEST(ListModifiers, InsertManyBackAfterClear) {
+  // Тест insert_many_back после clear().
+  s21::list<int> l{1, 2, 3};
+  l.clear();
+  l.insert_many_back(9, 10);
+  ExpectListEq(l, {9, 10});
+}
+
+TEST(ListModifiers, InsertManyFrontBasic) {
+  // Тест insert_many_front: элементы добавляются в голову.
+  s21::list<int> l{3};
+  l.insert_many_front(1, 2);
+  // При реализации через последовательные push_front порядок будет {2,1,3}.
+  ExpectListEq(l, {2, 1, 3});
+}
+
+TEST(ListModifiers, InsertManyFrontIntoEmpty) {
+  // Крайний случай insert_many_front: вставка в пустой список.
+  s21::list<int> l;
+  l.insert_many_front(7, 8);
+  ExpectListEq(l, {8, 7});
+}
+
+TEST(ListModifiers, InsertManyFrontSingleArg) {
+  // Тест insert_many_front с одним аргументом.
+  s21::list<int> l{2, 3};
+  l.insert_many_front(1);
+  ExpectListEq(l, {1, 2, 3});
+}
+
+TEST(ListModifiers, InsertManyFrontNoArgs) {
+  // Крайний случай insert_many_front: пустой набор аргументов.
+  s21::list<int> l{1, 2};
+  l.insert_many_front();
+  ExpectListEq(l, {1, 2});
+}
+
+TEST(ListModifiers, InsertManyFrontAfterPopFront) {
+  // Тест insert_many_front после изменения головы списка.
+  s21::list<int> l{5, 6};
+  l.pop_front();
+  l.insert_many_front(1, 2, 3);
+  ExpectListEq(l, {3, 2, 1, 6});
+}
+
 TEST(ListAlgorithms, MergeSorted) {
   // Тест на merge отсортированных списков: ожидается объединённый
   // отсортированный список и пустой второй.

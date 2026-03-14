@@ -1,8 +1,9 @@
 #ifndef S21_VECTOR_TPP_CONTEXT
 #define S21_VECTOR_TPP_CONTEXT
 
-#include <limits>
-#include <stdexcept>
+#include <limits>     // std::numeric_limits
+#include <stdexcept>  // std::out_of_range, std::length_error
+#include <utility>    // std::forward
 #define S21_VECTOR_TPP_CONTEXT
 #include "s21_vector.h"
 #undef S21_VECTOR_TPP_CONTEXT
@@ -11,6 +12,9 @@ namespace s21 {
 
 template <typename T>
 vector<T>::iterator::iterator(T* ptr) : it(ptr){};
+
+template <typename T>
+vector<T>::iterator::iterator(const T* ptr) : it(const_cast<T*>(ptr)){};
 
 template <typename T>
 T& vector<T>::iterator::operator*() {
@@ -363,6 +367,42 @@ void vector<T>::swap(vector& other) {
   size_type tmp_capacity = capacity_vector;
   capacity_vector = other.capacity_vector;
   other.capacity_vector = tmp_capacity;
+}
+
+template <typename T>
+template <typename... Args>
+typename vector<T>::iterator vector<T>::insert_many(const_iterator pos,
+                                                    Args&&... args) {
+  iterator original_pos(pos.it);
+
+  if (sizeof...(Args) == 0) {
+    return original_pos;
+  }
+
+  size_type index = 0;
+  for (const_iterator it = begin(); it != pos; ++it) {
+    ++index;
+  }
+
+  size_type first_index = index;
+
+  value_type tmp[] = {value_type{std::forward<Args>(args)}...};
+
+  for (size_type i = 0; i < sizeof...(Args); ++i) {
+    insert(iterator(data_vector + index), tmp[i]);
+    ++index;
+  }
+
+  return iterator(data_vector + first_index);
+}
+
+template <typename T>
+template <typename... Args>
+void vector<T>::insert_many_back(Args&&... args) {
+  value_type tmp[] = {value_type{std::forward<Args>(args)}...};
+  for (size_type i = 0; i < sizeof...(Args); ++i) {
+    push_back(tmp[i]);
+  }
 }
 
 }  // namespace s21

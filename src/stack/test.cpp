@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+
 #include "s21_stack.h"
 
 TEST(StackTest, DefaultConstructor) {
@@ -20,7 +21,7 @@ TEST(StackTest, CopyConstructor) {
   EXPECT_EQ(s2.top(), 3);
   s1.pop();
   EXPECT_EQ(s1.top(), 2);
-  EXPECT_EQ(s2.top(), 3); // Proves independent deep copy
+  EXPECT_EQ(s2.top(), 3);  // Proves independent deep copy
 }
 
 TEST(StackTest, MoveConstructor) {
@@ -44,12 +45,12 @@ TEST(StackTest, PushPopTopExceptions) {
   s21::stack<int> s;
   EXPECT_THROW(s.top(), std::out_of_range);
   EXPECT_THROW(s.pop(), std::out_of_range);
-  
+
   s.push(10);
   s.push(20);
   EXPECT_EQ(s.top(), 20);
   EXPECT_EQ(s.size(), 2U);
-  
+
   s.pop();
   EXPECT_EQ(s.top(), 10);
   EXPECT_EQ(s.size(), 1U);

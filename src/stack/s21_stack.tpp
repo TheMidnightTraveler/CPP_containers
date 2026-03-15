@@ -11,7 +11,7 @@ template <typename T>
 s21::stack<T>::stack() : head_(nullptr), size_(0) {}
 
 template <typename T>
-s21::stack<T>::stack(std::initializer_list<value_type> const &items) 
+s21::stack<T>::stack(std::initializer_list<value_type> const& items)
     : head_(nullptr), size_(0) {
   for (const auto& item : items) {
     push(item);
@@ -19,12 +19,12 @@ s21::stack<T>::stack(std::initializer_list<value_type> const &items)
 }
 
 template <typename T>
-s21::stack<T>::stack(const stack &s) : head_(nullptr), size_(0) {
+s21::stack<T>::stack(const stack& s) : head_(nullptr), size_(0) {
   CopyFrom(s);
 }
 
 template <typename T>
-s21::stack<T>::stack(stack &&s) noexcept : head_(s.head_), size_(s.size_) {
+s21::stack<T>::stack(stack&& s) noexcept : head_(s.head_), size_(s.size_) {
   s.head_ = nullptr;
   s.size_ = 0;
 }
@@ -35,7 +35,7 @@ s21::stack<T>::~stack() {
 }
 
 template <typename T>
-s21::stack<T>& s21::stack<T>::operator=(stack &&s) noexcept {
+s21::stack<T>& s21::stack<T>::operator=(stack&& s) noexcept {
   if (this != &s) {
     Free();
     head_ = s.head_;
@@ -97,12 +97,12 @@ void s21::stack<T>::Free() {
 template <typename T>
 void s21::stack<T>::CopyFrom(const stack& other) {
   if (!other.head_) return;
-  
+
   Node* current_other = other.head_;
   head_ = new Node(current_other->value);
   Node* current_this = head_;
   size_ = 1;
-  
+
   try {
     current_other = current_other->next;
     while (current_other) {

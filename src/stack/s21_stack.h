@@ -1,10 +1,10 @@
 #ifndef S21_STACK_H_
 #define S21_STACK_H_
 
+#include <cstddef>
 #include <initializer_list>
 #include <stdexcept>
 #include <utility>
-#include <cstddef>
 
 namespace s21 {
 
@@ -17,12 +17,12 @@ class stack {
   using size_type = std::size_t;
 
   stack();
-  stack(std::initializer_list<value_type> const &items);
-  stack(const stack &s);
-  stack(stack &&s) noexcept;
+  stack(std::initializer_list<value_type> const& items);
+  stack(const stack& s);
+  stack(stack&& s) noexcept;
   ~stack();
 
-  stack& operator=(stack &&s) noexcept;
+  stack& operator=(stack&& s) noexcept;
 
   const_reference top() const;
   bool empty() const;
@@ -36,7 +36,7 @@ class stack {
   struct Node {
     value_type value;
     Node* next;
-    Node(const_reference val, Node* next_node = nullptr) 
+    Node(const_reference val, Node* next_node = nullptr)
         : value(val), next(next_node) {}
   };
 

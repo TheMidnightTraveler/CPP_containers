@@ -27,7 +27,8 @@ s21::queue<T>::queue(const queue& q) : queue() {
 }
 
 template <typename T>
-s21::queue<T>::queue(queue&& q) : head_(q.head_), tail_(q.tail_), size_(q.size_) {
+s21::queue<T>::queue(queue&& q)
+    : head_(q.head_), tail_(q.tail_), size_(q.size_) {
   q.head_ = nullptr;
   q.tail_ = nullptr;
   q.size_ = 0;
@@ -101,7 +102,7 @@ void s21::queue<T>::pop() {
   head_ = head_->next;
   delete temp;
   size_--;
-  
+
   if (empty()) {
     tail_ = nullptr;
   }

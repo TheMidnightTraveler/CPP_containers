@@ -459,8 +459,8 @@ TEST(map, insert_many) {
     auto results =
         m.insert_many(std::pair{1, 'a'}, std::pair{2, 'b'}, std::pair{3, 'c'});
 
-    EXPECT_EQ(m.size(), 3);
-    EXPECT_EQ(results.size(), 3);
+    EXPECT_EQ(m.size(), 3u);
+    EXPECT_EQ(results.size(), 3u);
     for (auto& result : results) {
       EXPECT_TRUE(result.second);
     }
@@ -469,7 +469,7 @@ TEST(map, insert_many) {
     s21::map<int, char> m({{1, 'a'}, {2, 'b'}});
     auto results = m.insert_many(std::pair{2, 'x'}, std::pair{3, 'c'});
 
-    EXPECT_EQ(m.size(), 3);
+    EXPECT_EQ(m.size(), 3u);
     EXPECT_FALSE(results[0].second);
     EXPECT_TRUE(results[1].second);
   }
@@ -477,7 +477,7 @@ TEST(map, insert_many) {
     s21::map<int, char> m({{1, 'a'}, {2, 'b'}});
     auto results = m.insert_many(std::pair{1, 'x'}, std::pair{2, 'y'});
 
-    EXPECT_EQ(m.size(), 2);
+    EXPECT_EQ(m.size(), 2u);
     EXPECT_FALSE(results[0].second);
     EXPECT_FALSE(results[1].second);
   }

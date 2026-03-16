@@ -281,9 +281,9 @@ TEST(set, merge) {
   }
   {
     s21::set<int> s21_s1({1, 2});
-    s21::set<int> s21_s2({2, 3, {4}});
+    s21::set<int> s21_s2({2, 3, 4});
     std::set<int> m1({1, 2});
-    std::set<int> m2({2, 3, {4}});
+    std::set<int> m2({2, 3, 4});
 
     m1.merge(m2);
     s21_s1.merge(s21_s2);
@@ -425,7 +425,7 @@ TEST(set, insert_many) {
     s21::set<int> s;
     auto results = s.insert_many(1, 1, 1);
 
-    EXPECT_EQ(s.size(), 1);
+    EXPECT_EQ(s.size(), 1u);
     EXPECT_TRUE(results[0].second);
     EXPECT_FALSE(results[1].second);
     EXPECT_FALSE(results[2].second);

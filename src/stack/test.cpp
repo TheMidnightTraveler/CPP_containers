@@ -21,7 +21,7 @@ TEST(StackTest, CopyConstructor) {
   EXPECT_EQ(s2.top(), 3);
   s1.pop();
   EXPECT_EQ(s1.top(), 2);
-  EXPECT_EQ(s2.top(), 3); 
+  EXPECT_EQ(s2.top(), 3);
 }
 
 TEST(StackTest, MoveConstructor) {
@@ -106,7 +106,7 @@ TEST(StackTest, InsertManyBackWithLvalues) {
 
 TEST(StackTest, InsertManyBackNoArgs) {
   s21::stack<int> s;
-  s.insert_many_back(); 
+  s.insert_many_back();
   EXPECT_TRUE(s.empty());
   s.push(1);
   s.insert_many_back();

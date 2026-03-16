@@ -8,8 +8,9 @@
 
 namespace s21 {
 
-template <typename T> class queue {
-public:
+template <typename T>
+class queue {
+ public:
   using value_type = T;
   using reference = T &;
   using const_reference = const T &;
@@ -32,9 +33,10 @@ public:
   void pop();
   void swap(queue &other);
 
-  template <typename... Args> void insert_many_back(Args &&...args);
+  template <typename... Args>
+  void insert_many_back(Args &&...args);
 
-private:
+ private:
   struct Node {
     value_type data;
     Node *next;
@@ -48,8 +50,8 @@ private:
   void clear();
 };
 
-} // namespace s21
+}  // namespace s21
 
 #include "s21_queue.tpp"
 
-#endif // S21_QUEUE_H
+#endif  // S21_QUEUE_H

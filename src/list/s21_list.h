@@ -12,7 +12,7 @@ class list {
     T data;
     NODE* next;
     NODE* prev;
-    NODE(const T& value) : data(value), next(nullptr), prev(nullptr) {};
+    NODE(const T& value) : data(value), next(nullptr), prev(nullptr){};
   };
   NODE* head;
   NODE* tail;

@@ -389,6 +389,7 @@ class RedBlackTree<Key, Value, KeyOfValue, Compare>::Iterator {
   using reference = std::conditional_t<IsConst, const value_type&, value_type&>;
   using pointer = std::conditional_t<IsConst, const value_type*, value_type*>;
 
+  Iterator() : node_(nullptr), tree(nullptr) {}
   Iterator(Node* n, const RedBlackTree* t) : node_(n), tree(t) {}
   Iterator(const Iterator<value_type, false>& other)
       : node_(other.node_), tree(other.tree) {}

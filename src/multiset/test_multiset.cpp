@@ -61,7 +61,7 @@ TEST(multiset, move_constructor) {
   s21::multiset<int> s21ms_move(std::move(s21ms));
 
   EXPECT_TRUE(s21ms.empty());
-  EXPECT_EQ(s21ms_move.size(), 3);
+  EXPECT_EQ(s21ms_move.size(), 3u);
 
   auto s21it = s21ms_move.begin();
   EXPECT_EQ(*(s21it++), 1);
@@ -74,7 +74,7 @@ TEST(multiset, assignment_operator) {
   s21::multiset<int> s21ms_move = std::move(s21ms);
 
   EXPECT_TRUE(s21ms.empty());
-  EXPECT_EQ(s21ms_move.size(), 3);
+  EXPECT_EQ(s21ms_move.size(), 3u);
 
   auto s21it = s21ms_move.begin();
   EXPECT_EQ(*(s21it++), 1);
@@ -240,8 +240,8 @@ TEST(multiset, upper_bound) {
 TEST(multiset, insert_many) {
   s21::multiset<int> s21ms = {1, 2, 3};
 
-  EXPECT_EQ(s21ms.insert_many(4, 5, 6).size(), 3);
-  EXPECT_EQ(s21ms.size(), 6);
+  EXPECT_EQ(s21ms.insert_many(4, 5, 6).size(), 3u);
+  EXPECT_EQ(s21ms.size(), 6u);
 
   EXPECT_EQ(*((s21ms.insert_many(7, 8, 9))[0]), 7);
   EXPECT_EQ(*((s21ms.insert_many(13, 42, 777))[2]), 777);

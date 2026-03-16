@@ -13,12 +13,14 @@ ifeq ($(shell uname -s),Darwin)
   OPENER    := open
   GCOVFLAGS := --coverage
   LCOVFLAGS := --ignore-errors format
+  GENHTMLFLAGS := --ignore-errors category,category
   LEAK_CMD  := leaks -atExit --
   LEAK_CHECK := | grep -E "LEAK:|0 leaks"
 else
   GCOVFLAGS := --coverage
   OPENER    := xdg-open
   LCOVFLAGS := --ignore-errors mismatch
+  GENHTMLFLAGS :=
   LEAK_CMD  := valgrind --leak-check=full --error-exitcode=1
   LEAK_CHECK :=
 endif
@@ -87,7 +89,7 @@ _run_tests:
 
 _gen_report:
 	$(LCOV) --capture --directory . --output-file coverage.info --no-external $(LCOVFLAGS)
-	genhtml coverage.info --output-directory coverage
+	genhtml coverage.info --output-directory coverage $(GENHTMLFLAGS)
 	rm -f $(TEST_BINS) coverage.info
 	find . -maxdepth 2 \( -name "*.gcda" -o -name "*.gcno" \) -delete
 	$(OPENER) coverage/index.html

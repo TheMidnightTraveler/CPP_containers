@@ -43,7 +43,7 @@ TEST(array, initializer_list_constructor) {
     EXPECT_EQ(s21Array[0], 1);
     EXPECT_EQ(s21Array[1], 2);
     EXPECT_EQ(s21Array[2], 3);
-    EXPECT_EQ(s21Array.size(), 3);
+    EXPECT_EQ(s21Array.size(), 3u);
   }
   {
     array<int, 3> stlArray = {1, 2};

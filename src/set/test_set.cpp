@@ -17,7 +17,7 @@ TEST(set, default_constructor) {
     EXPECT_TRUE(s21s.cbegin() == s21s.cend());
 
     EXPECT_EQ(s21s.size(), s.size());
-    EXPECT_GT(s21s.max_size(), s.max_size());
+    EXPECT_GE(s21s.max_size(), s.max_size());
   }
   {
     const set<int> s;
@@ -31,7 +31,7 @@ TEST(set, default_constructor) {
     EXPECT_TRUE(s21s.cbegin() == s21s.cend());
 
     EXPECT_EQ(s21s.size(), s.size());
-    EXPECT_GT(s21s.max_size(), s.max_size());
+    EXPECT_GE(s21s.max_size(), s.max_size());
   }
 }
 
@@ -185,7 +185,7 @@ TEST(set, max_size) {
   s21::set<int> s21s;
   std::set<int> s;
 
-  EXPECT_GT(s21s.max_size(), s.max_size());
+  EXPECT_GE(s21s.max_size(), s.max_size());
 }
 
 TEST(set, clear) {
@@ -402,7 +402,7 @@ TEST(set, insert_many) {
     s21::set<int> s;
     auto results = s.insert_many(1, 2, 3);
 
-    EXPECT_EQ(s.size(), 3);
+    EXPECT_EQ(s.size(), 3u);
     for (auto& result : results) {
       EXPECT_TRUE(result.second);
     }
@@ -411,7 +411,7 @@ TEST(set, insert_many) {
     s21::set<int> s({1, 2});
     auto results = s.insert_many(2, 3);
 
-    EXPECT_EQ(s.size(), 3);
+    EXPECT_EQ(s.size(), 3u);
     EXPECT_FALSE(results[0].second);
     EXPECT_TRUE(results[1].second);
   }

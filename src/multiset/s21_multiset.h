@@ -91,8 +91,8 @@ class multiset {
   }
 
   template <typename... Args>
-  std::vector<iterator> insert_many(Args&&... args) {
-    std::vector<iterator> v;
+  s21::vector<iterator> insert_many(Args&&... args) {
+    s21::vector<iterator> v;
     for (auto& arg : {args...}) v.push_back(insert(arg));
     return std::move(v);
   }

@@ -11,7 +11,7 @@ $(BINARY):
 	$(CC) $(CFLAGS) $(SOURCE) $(TFLAGS) -o $(BINARY)
 
 clang:
-	clang-format -n *.*
+	clang-format -style=Google -n *.*
 
 test: $(BINARY)
 	-./$(BINARY)

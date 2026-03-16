@@ -11,15 +11,14 @@ template <typename T>
 s21::queue<T>::queue() : head_(nullptr), tail_(nullptr), size_(0) {}
 
 template <typename T>
-s21::queue<T>::queue(std::initializer_list<value_type> const& items) : queue() {
-  for (const auto& item : items) {
+s21::queue<T>::queue(std::initializer_list<value_type> const &items) : queue() {
+  for (const auto &item : items) {
     push(item);
   }
 }
 
-template <typename T>
-s21::queue<T>::queue(const queue& q) : queue() {
-  Node* current = q.head_;
+template <typename T> s21::queue<T>::queue(const queue &q) : queue() {
+  Node *current = q.head_;
   while (current != nullptr) {
     push(current->data);
     current = current->next;
@@ -27,20 +26,16 @@ s21::queue<T>::queue(const queue& q) : queue() {
 }
 
 template <typename T>
-s21::queue<T>::queue(queue&& q)
+s21::queue<T>::queue(queue &&q)
     : head_(q.head_), tail_(q.tail_), size_(q.size_) {
   q.head_ = nullptr;
   q.tail_ = nullptr;
   q.size_ = 0;
 }
 
-template <typename T>
-s21::queue<T>::~queue() {
-  clear();
-}
+template <typename T> s21::queue<T>::~queue() { clear(); }
 
-template <typename T>
-s21::queue<T>& s21::queue<T>::operator=(queue&& q) {
+template <typename T> s21::queue<T> &s21::queue<T>::operator=(queue &&q) {
   if (this != &q) {
     clear();
     head_ = q.head_;
@@ -70,19 +65,15 @@ typename s21::queue<T>::const_reference s21::queue<T>::back() const {
   return tail_->data;
 }
 
-template <typename T>
-bool s21::queue<T>::empty() const {
-  return size_ == 0;
-}
+template <typename T> bool s21::queue<T>::empty() const { return size_ == 0; }
 
 template <typename T>
 typename s21::queue<T>::size_type s21::queue<T>::size() const {
   return size_;
 }
 
-template <typename T>
-void s21::queue<T>::push(const_reference value) {
-  Node* new_node = new Node(value);
+template <typename T> void s21::queue<T>::push(const_reference value) {
+  Node *new_node = new Node(value);
   if (empty()) {
     head_ = new_node;
     tail_ = new_node;
@@ -93,12 +84,11 @@ void s21::queue<T>::push(const_reference value) {
   size_++;
 }
 
-template <typename T>
-void s21::queue<T>::pop() {
+template <typename T> void s21::queue<T>::pop() {
   if (empty()) {
     throw std::out_of_range("queue is empty");
   }
-  Node* temp = head_;
+  Node *temp = head_;
   head_ = head_->next;
   delete temp;
   size_--;
@@ -108,20 +98,24 @@ void s21::queue<T>::pop() {
   }
 }
 
-template <typename T>
-void s21::queue<T>::swap(queue& other) {
+template <typename T> void s21::queue<T>::swap(queue &other) {
   std::swap(head_, other.head_);
   std::swap(tail_, other.tail_);
   std::swap(size_, other.size_);
 }
 
-template <typename T>
-void s21::queue<T>::clear() {
+template <typename T> void s21::queue<T>::clear() {
   while (!empty()) {
     pop();
   }
 }
 
-}  // namespace s21
+template <typename T>
+template <typename... Args>
+void s21::queue<T>::insert_many_back(Args &&...args) {
+  (push(std::forward<Args>(args)), ...);
+}
 
-#endif  // S21_QUEUE_TPP
+} // namespace s21
+
+#endif // S21_QUEUE_TPP

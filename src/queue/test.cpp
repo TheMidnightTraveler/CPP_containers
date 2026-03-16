@@ -98,6 +98,55 @@ TEST(queue, general) {
   EXPECT_EQ(s21_q_copy.front(), std_q_copy.front());
 }
 
+TEST(QueueTest, InsertManyBackEmptyQueue) {
+  s21::queue<int> q;
+  q.insert_many_back(1, 2, 3, 4);
+
+  EXPECT_EQ(q.size(), 4U);
+  EXPECT_EQ(q.front(), 1);
+  EXPECT_EQ(q.back(), 4);
+}
+
+TEST(QueueTest, InsertManyBackPopulatedQueue) {
+  s21::queue<int> q = {10, 20};
+  q.insert_many_back(30, 40, 50);
+
+  EXPECT_EQ(q.size(), 5U);
+  EXPECT_EQ(q.front(), 10);
+  EXPECT_EQ(q.back(), 50);
+
+  EXPECT_EQ(q.front(), 10);
+  q.pop();
+  EXPECT_EQ(q.front(), 20);
+  q.pop();
+  EXPECT_EQ(q.front(), 30);
+  q.pop();
+  EXPECT_EQ(q.front(), 40);
+  q.pop();
+  EXPECT_EQ(q.front(), 50);
+  q.pop();
+  EXPECT_TRUE(q.empty());
+}
+
+TEST(QueueTest, InsertManyBackDifferentTypes) {
+  s21::queue<std::string> q;
+  q.insert_many_back("erpoepor", "erfjker", "343fkjsnf");
+
+  EXPECT_EQ(q.size(), 3U);
+  EXPECT_EQ(q.front(), "erpoepor");
+  EXPECT_EQ(q.back(), "343fkjsnf");
+}
+
+TEST(QueueTest, InsertManyBackZeroArgs) {
+  s21::queue<int> q = {1};
+
+  q.insert_many_back();
+
+  EXPECT_EQ(q.size(), 1U);
+  EXPECT_EQ(q.front(), 1);
+  EXPECT_EQ(q.back(), 1);
+}
+
 int main(int argc, char **argv) {
   ::testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();

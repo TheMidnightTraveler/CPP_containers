@@ -114,7 +114,7 @@ TEST(array, at) {
 
   try {
     s21Array.at(4);
-  } catch (std::exception& ex) {
+  } catch (std::exception &ex) {
     EXPECT_EQ(ex.what(), string("Index is out of range"));
   }
 }
@@ -131,7 +131,7 @@ TEST(array, data) {
   array<int, 3> stlArray = {1, 2, 3};
   s21::array<int, 3> s21Array = {1, 2, 3};
 
-  int* data = s21Array.data();
+  int *data = s21Array.data();
   for (size_t i = 0; i < s21Array.size(); i++) {
     EXPECT_EQ(s21Array[i], data[i]);
   }
@@ -146,15 +146,15 @@ TEST(array, iterator) {
 
   EXPECT_EQ(*s21Array.begin(), *stlArray.begin());
 
-  int* stl = stlArray.end();
-  int* s21 = s21Array.end();
+  int *stl = stlArray.end();
+  int *s21 = s21Array.end();
 
   EXPECT_EQ(*(--s21), *(--stl));
 
   EXPECT_EQ(*s21Array.cbegin(), *stlArray.cbegin());
 
-  const int* cstl = stlArray.cend();
-  const int* cs21 = s21Array.cend();
+  const int *cstl = stlArray.cend();
+  const int *cs21 = s21Array.cend();
 
   EXPECT_EQ(*(--cs21), *(--cstl));
 }
@@ -221,7 +221,7 @@ TEST(array, fill) {
   EXPECT_EQ(s21Array[2], stlArray[2]);
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

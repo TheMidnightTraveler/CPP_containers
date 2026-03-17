@@ -6,7 +6,7 @@
 
 namespace {
 
-void ExpectListEq(const s21::list<int>& lst,
+void ExpectListEq(const s21::list<int> &lst,
                   std::initializer_list<int> expected) {
   auto it_list = lst.begin();
   auto it_exp = expected.begin();
@@ -459,7 +459,7 @@ TEST(ListAlgorithms, SpliceWhole) {
   s21::list<int> a{1, 4};
   s21::list<int> b{2, 3};
 
-  const s21::list<int>& ca = a;
+  const s21::list<int> &ca = a;
   auto pos = ca.begin();
   ++pos;
   a.splice(pos, b);
@@ -473,7 +473,7 @@ TEST(ListAlgorithms, SpliceWholeToEnd) {
   s21::list<int> a{1, 2};
   s21::list<int> b{3, 4};
 
-  const s21::list<int>& ca = a;
+  const s21::list<int> &ca = a;
   a.splice(ca.end(), b);
 
   ExpectListEq(a, {1, 2, 3, 4});
@@ -485,7 +485,7 @@ TEST(ListAlgorithms, SpliceWholeIntoEmpty) {
   s21::list<int> a;
   s21::list<int> b{5, 6};
 
-  const s21::list<int>& ca = a;
+  const s21::list<int> &ca = a;
   a.splice(ca.begin(), b);
 
   ExpectListEq(a, {5, 6});
@@ -498,8 +498,8 @@ TEST(ListAlgorithms, SpliceRange) {
   s21::list<int> dst{100};
   s21::list<int> src{1, 2, 3, 4, 5};
 
-  const s21::list<int>& cdst = dst;
-  const s21::list<int>& csrc = src;
+  const s21::list<int> &cdst = dst;
+  const s21::list<int> &csrc = src;
   auto first = csrc.begin();
   ++first;  // 2
   auto last = first;
@@ -518,8 +518,8 @@ TEST(ListAlgorithms, SpliceRangeNoOpWhenFirstEqualsLast) {
   s21::list<int> dst{10};
   s21::list<int> src{1, 2, 3};
 
-  const s21::list<int>& cdst = dst;
-  const s21::list<int>& csrc = src;
+  const s21::list<int> &cdst = dst;
+  const s21::list<int> &csrc = src;
   auto first = csrc.begin();
 
   dst.splice(cdst.begin(), src, first, first);
@@ -533,8 +533,8 @@ TEST(ListAlgorithms, SpliceRangeAllElements) {
   s21::list<int> dst{9};
   s21::list<int> src{1, 2, 3};
 
-  const s21::list<int>& cdst = dst;
-  const s21::list<int>& csrc = src;
+  const s21::list<int> &cdst = dst;
+  const s21::list<int> &csrc = src;
   dst.splice(cdst.end(), src, csrc.begin(), csrc.end());
 
   ExpectListEq(dst, {9, 1, 2, 3});
@@ -669,7 +669,7 @@ TEST(ListIterators, IteratorPostDecrement) {
 TEST(ListIterators, ConstIteratorOps) {
   // Тест на const_iterator: чтение значений и переход к следующему элементу.
   s21::list<int> l{11, 22, 33};
-  const s21::list<int>& cl = l;
+  const s21::list<int> &cl = l;
   auto it = cl.begin();
   EXPECT_EQ(*it, 11);
   ++it;
@@ -679,7 +679,7 @@ TEST(ListIterators, ConstIteratorOps) {
 TEST(ListIterators, ConstIteratorPostIncrementAndCompare) {
   // Тест post-increment и сравнения const_iterator-ов.
   s21::list<int> l{3, 4, 5};
-  const s21::list<int>& cl = l;
+  const s21::list<int> &cl = l;
   auto it = cl.begin();
   auto old = it++;
   EXPECT_EQ(*old, 3);
@@ -687,7 +687,7 @@ TEST(ListIterators, ConstIteratorPostIncrementAndCompare) {
   EXPECT_TRUE(it != cl.end());
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

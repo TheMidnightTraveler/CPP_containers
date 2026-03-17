@@ -13,8 +13,8 @@ class RedBlackTree {
  private:
   struct Node;
 
-  Node* root_;
-  Node* nil_;
+  Node *root_;
+  Node *nil_;
 
   KeyOfValue key_of_value_;
   Compare comp_;
@@ -22,18 +22,18 @@ class RedBlackTree {
   bool isMulti_ = false;
   size_t size_ = 0;
 
-  void LeftRotate(Node* x);
-  void RightRotate(Node* x);
+  void LeftRotate(Node *x);
+  void RightRotate(Node *x);
 
-  Node* minimum(Node* node) const;
-  void transplant(Node* u, Node* v);
+  Node *minimum(Node *node) const;
+  void transplant(Node *u, Node *v);
 
-  Node* copy_tree(Node* n, Node* nil, Node* parent);
+  Node *copy_tree(Node *n, Node *nil, Node *parent);
 
-  void fix_insert(Node* n);
-  void fix_erase(Node* n);
+  void fix_insert(Node *n);
+  void fix_erase(Node *n);
 
-  void free_node(Node* n);
+  void free_node(Node *n);
 
  public:
   template <typename T, bool IsConst>
@@ -44,21 +44,21 @@ class RedBlackTree {
 
  public:
   RedBlackTree();
-  RedBlackTree(const bool& isMulti);
-  RedBlackTree(const RedBlackTree& other);
-  RedBlackTree(RedBlackTree&& other);
+  RedBlackTree(const bool &isMulti);
+  RedBlackTree(const RedBlackTree &other);
+  RedBlackTree(RedBlackTree &&other);
   ~RedBlackTree();
 
-  RedBlackTree& operator=(const RedBlackTree& other);
-  RedBlackTree& operator=(RedBlackTree&& other);
+  RedBlackTree &operator=(const RedBlackTree &other);
+  RedBlackTree &operator=(RedBlackTree &&other);
 
-  std::pair<iterator, bool> insert(const Value& data);
-  iterator find(const Key& key);
+  std::pair<iterator, bool> insert(const Value &data);
+  iterator find(const Key &key);
   void erase(iterator pos);
-  void swap(RedBlackTree& other);
+  void swap(RedBlackTree &other);
   void clear();
 
-  Node* getRoot();
+  Node *getRoot();
   size_t size() const { return size_; }
   bool empty() const { return size_ == 0; }
   size_t max_size() const {
@@ -75,7 +75,7 @@ class RedBlackTree {
   const_iterator cend() const;
 
   template <typename... Args>
-  std::vector<std::pair<iterator, bool>> insert_many(Args&&... args);
+  std::vector<std::pair<iterator, bool>> insert_many(Args &&...args);
 };
 
 #include "RedBlackTree.tpp"

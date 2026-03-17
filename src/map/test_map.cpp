@@ -461,7 +461,7 @@ TEST(map, insert_many) {
 
     EXPECT_EQ(m.size(), 3u);
     EXPECT_EQ(results.size(), 3u);
-    for (auto& result : results) {
+    for (auto &result : results) {
       EXPECT_TRUE(result.second);
     }
   }
@@ -497,7 +497,7 @@ TEST(map, insert_many) {
   }
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

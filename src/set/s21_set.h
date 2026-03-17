@@ -9,14 +9,14 @@ class set {
  private:
   // Функтор для получения ключа
   struct GetKey {
-    const Key& operator()(const Key& k) const { return k; }
+    const Key &operator()(const Key &k) const { return k; }
   };
 
  public:
   using key_type = Key;
   using value_type = Key;
-  using reference = value_type&;
-  using const_reference = const value_type&;
+  using reference = value_type &;
+  using const_reference = const value_type &;
   using Tree = RedBlackTree<key_type, value_type, GetKey, Compare>;
   using iterator = typename Tree::iterator;
   using const_iterator = typename Tree::const_iterator;
@@ -27,11 +27,11 @@ class set {
 
  public:
   set() = default;
-  set(std::initializer_list<value_type> const& items);
-  set(const set& s);
-  set(set&& s);
+  set(std::initializer_list<value_type> const &items);
+  set(const set &s);
+  set(set &&s);
   ~set() = default;
-  set& operator=(set&& s);
+  set &operator=(set &&s);
 
   iterator begin() { return tree_.begin(); };
   iterator end() { return tree_.end(); };
@@ -45,16 +45,16 @@ class set {
   size_type max_size() const;
 
   void clear();
-  std::pair<iterator, bool> insert(const value_type& value);
+  std::pair<iterator, bool> insert(const value_type &value);
   void erase(iterator pos);
-  void swap(set& other);
-  void merge(set& other);
+  void swap(set &other);
+  void merge(set &other);
 
-  iterator find(const Key& key);
-  bool contains(const Key& key);
+  iterator find(const Key &key);
+  bool contains(const Key &key);
 
   template <typename... Args>
-  std::vector<std::pair<iterator, bool>> insert_many(Args&&... args) {
+  std::vector<std::pair<iterator, bool>> insert_many(Args &&...args) {
     return tree_.insert_many(args...);
   };
 };

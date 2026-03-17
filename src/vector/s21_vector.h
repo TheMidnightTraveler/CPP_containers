@@ -10,11 +10,11 @@ class vector {
  public:
   using value_type = T;
   using size_type = std::size_t;
-  using reference = T&;
-  using const_reference = const T&;
+  using reference = T &;
+  using const_reference = const T &;
 
  private:
-  T* data_vector;
+  T *data_vector;
   size_type size_vector;
   size_type capacity_vector;
 
@@ -23,53 +23,53 @@ class vector {
     friend class vector<T>;
 
    private:
-    T* it;
+    T *it;
 
    public:
-    iterator(T* ptr = nullptr);
-    iterator(const T* ptr);
-    T& operator*();
-    T* operator->();
-    iterator& operator++();
+    iterator(T *ptr = nullptr);
+    iterator(const T *ptr);
+    T &operator*();
+    T *operator->();
+    iterator &operator++();
     iterator operator++(int);
-    iterator& operator--();
+    iterator &operator--();
     iterator operator--(int);
-    bool operator==(const iterator& other) const;
-    bool operator!=(const iterator& other) const;
+    bool operator==(const iterator &other) const;
+    bool operator!=(const iterator &other) const;
   };
 
   class const_iterator {
     friend class vector<T>;
 
    private:
-    const T* it;
+    const T *it;
 
    public:
-    const_iterator(const T* ptr = nullptr);
-    const_iterator(const iterator& other);
-    const T& operator*() const;
-    const T* operator->() const;
-    const_iterator& operator++();
+    const_iterator(const T *ptr = nullptr);
+    const_iterator(const iterator &other);
+    const T &operator*() const;
+    const T *operator->() const;
+    const_iterator &operator++();
     const_iterator operator++(int);
-    const_iterator& operator--();
+    const_iterator &operator--();
     const_iterator operator--(int);
-    bool operator==(const const_iterator& other) const;
-    bool operator!=(const const_iterator& other) const;
+    bool operator==(const const_iterator &other) const;
+    bool operator!=(const const_iterator &other) const;
   };
 
   vector();
   vector(size_type n);
-  vector(std::initializer_list<value_type> const& items);
-  vector(const vector& v);
-  vector(vector&& v) noexcept;
-  vector& operator=(vector&& v) noexcept;
+  vector(std::initializer_list<value_type> const &items);
+  vector(const vector &v);
+  vector(vector &&v) noexcept;
+  vector &operator=(vector &&v) noexcept;
   ~vector();
 
   reference at(size_type pos);
   reference operator[](size_type pos);
   const_reference front() const;
   const_reference back() const;
-  T* data();
+  T *data();
 
   iterator begin();
   iterator end();
@@ -89,13 +89,13 @@ class vector {
   void erase(iterator pos);
   void push_back(const_reference value);
   void pop_back();
-  void swap(vector& other);
+  void swap(vector &other);
 
   template <typename... Args>
-  iterator insert_many(const_iterator pos, Args&&... args);
+  iterator insert_many(const_iterator pos, Args &&...args);
 
   template <typename... Args>
-  void insert_many_back(Args&&... args);
+  void insert_many_back(Args &&...args);
 };
 
 }  // namespace s21

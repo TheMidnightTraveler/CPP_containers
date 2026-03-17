@@ -403,7 +403,7 @@ TEST(set, insert_many) {
     auto results = s.insert_many(1, 2, 3);
 
     EXPECT_EQ(s.size(), 3u);
-    for (auto& result : results) {
+    for (auto &result : results) {
       EXPECT_TRUE(result.second);
     }
   }
@@ -432,7 +432,7 @@ TEST(set, insert_many) {
   }
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

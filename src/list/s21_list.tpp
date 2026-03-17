@@ -10,21 +10,21 @@
 
 namespace s21 {
 template <typename T>
-list<T>::iterator::iterator(NODE* node, list<T>* container)
+list<T>::iterator::iterator(NODE *node, list<T> *container)
     : it(node), owner(container){};
 
 template <typename T>
-T& list<T>::iterator::operator*() {
+T &list<T>::iterator::operator*() {
   return it->data;
 };
 
 template <typename T>
-T* list<T>::iterator::operator->() {
+T *list<T>::iterator::operator->() {
   return &(it->data);
 };
 
 template <typename T>
-typename list<T>::iterator& list<T>::iterator::operator++() {
+typename list<T>::iterator &list<T>::iterator::operator++() {
   if (it) it = it->next;
   return *this;
 }
@@ -37,7 +37,7 @@ typename list<T>::iterator list<T>::iterator::operator++(int) {
 }
 
 template <typename T>
-typename list<T>::iterator& list<T>::iterator::operator--() {
+typename list<T>::iterator &list<T>::iterator::operator--() {
   if (it) {
     it = it->prev;
   } else if (owner) {
@@ -75,36 +75,36 @@ typename list<T>::const_iterator list<T>::end() const {
 
 template <typename T>
 bool list<T>::iterator::operator==(
-    const typename list<T>::iterator& other) const {
+    const typename list<T>::iterator &other) const {
   return it == other.it;
 }
 
 template <typename T>
 bool list<T>::iterator::operator!=(
-    const typename list<T>::iterator& other) const {
+    const typename list<T>::iterator &other) const {
   return it != other.it;
 }
 
 template <typename T>
-list<T>::const_iterator::const_iterator(NODE* node, const list<T>* container)
+list<T>::const_iterator::const_iterator(NODE *node, const list<T> *container)
     : it(node), owner(container){};
 
 template <typename T>
-list<T>::const_iterator::const_iterator(const iterator& other)
+list<T>::const_iterator::const_iterator(const iterator &other)
     : it(other.it), owner(other.owner){};
 
 template <typename T>
-const T& list<T>::const_iterator::operator*() const {
+const T &list<T>::const_iterator::operator*() const {
   return it->data;
 };
 
 template <typename T>
-const T* list<T>::const_iterator::operator->() const {
+const T *list<T>::const_iterator::operator->() const {
   return &(it->data);
 };
 
 template <typename T>
-typename list<T>::const_iterator& list<T>::const_iterator::operator++() {
+typename list<T>::const_iterator &list<T>::const_iterator::operator++() {
   if (it) it = it->next;
   return *this;
 }
@@ -117,7 +117,7 @@ typename list<T>::const_iterator list<T>::const_iterator::operator++(int) {
 }
 
 template <typename T>
-typename list<T>::const_iterator& list<T>::const_iterator::operator--() {
+typename list<T>::const_iterator &list<T>::const_iterator::operator--() {
   if (it) {
     it = it->prev;
   } else if (owner) {
@@ -135,13 +135,13 @@ typename list<T>::const_iterator list<T>::const_iterator::operator--(int) {
 
 template <typename T>
 bool list<T>::const_iterator::operator==(
-    const typename list<T>::const_iterator& other) const {
+    const typename list<T>::const_iterator &other) const {
   return it == other.it;
 }
 
 template <typename T>
 bool list<T>::const_iterator::operator!=(
-    const typename list<T>::const_iterator& other) const {
+    const typename list<T>::const_iterator &other) const {
   return it != other.it;
 }
 
@@ -185,21 +185,21 @@ list<T>::list(size_type n) : head(nullptr), tail(nullptr), size_list(0) {
 }
 
 template <typename T>
-list<T>::list(std::initializer_list<value_type> const& items) : list() {
-  for (const auto& x : items) {
+list<T>::list(std::initializer_list<value_type> const &items) : list() {
+  for (const auto &x : items) {
     push_back(x);
   }
 }
 
 template <typename T>
-list<T>::list(const list& l) : list() {
+list<T>::list(const list &l) : list() {
   for (auto x = l.begin(); x != l.end(); x++) {
     push_back(*x);
   }
 }
 
 template <typename T>
-list<T>::list(list&& l) noexcept
+list<T>::list(list &&l) noexcept
     : head(l.head), tail(l.tail), size_list(l.size_list) {
   l.head = nullptr;
   l.tail = nullptr;
@@ -207,7 +207,7 @@ list<T>::list(list&& l) noexcept
 }
 
 template <typename T>
-list<T>& list<T>::operator=(list&& l) noexcept {
+list<T> &list<T>::operator=(list &&l) noexcept {
   if (this != &l) {
     clear();
     head = l.head;
@@ -227,9 +227,9 @@ list<T>::~list() {
 
 template <typename T>
 void list<T>::clear() {
-  NODE* curr = head;
+  NODE *curr = head;
   while (curr) {
-    NODE* next = curr->next;
+    NODE *next = curr->next;
     delete curr;
     curr = next;
   }
@@ -246,7 +246,7 @@ typename list<T>::iterator list<T>::insert(iterator pos,
     throw std::length_error("list::insert(): max_size exceeded");
 
   // Создаётся новый узел с переданным значением.
-  NODE* new_el = new NODE(value);
+  NODE *new_el = new NODE(value);
 
   // Обрабатывается вставка в пустой список.
   if (head == nullptr) {
@@ -254,9 +254,9 @@ typename list<T>::iterator list<T>::insert(iterator pos,
     head = tail = new_el;
   } else {
     // Определяется текущий узел позиции вставки (nullptr при вставке в конец).
-    NODE* curr = (pos == end()) ? nullptr : pos.it;
+    NODE *curr = (pos == end()) ? nullptr : pos.it;
     // Определяется предыдущий узел относительно позиции вставки.
-    NODE* prev = (curr == nullptr) ? tail : curr->prev;
+    NODE *prev = (curr == nullptr) ? tail : curr->prev;
 
     // Новый узел связывается с левым и правым соседями.
     new_el->prev = prev;
@@ -286,9 +286,9 @@ void list<T>::erase(iterator pos) {
   if (head == nullptr) throw std::out_of_range("list::erase(): list is empty");
   if (pos == end())
     throw std::logic_error("list::erase(): cannot erase end() iterator");
-  NODE* curr = pos.it;
-  NODE* prev = curr->prev;
-  NODE* next = curr->next;
+  NODE *curr = pos.it;
+  NODE *prev = curr->prev;
+  NODE *next = curr->next;
 
   if (prev)
     prev->next = next;
@@ -309,7 +309,7 @@ void list<T>::push_back(const_reference value) {
   if (size_list >= max_size())
     throw std::length_error("list::push_back(): max_size exceeded");
 
-  NODE* new_el = new NODE(value);
+  NODE *new_el = new NODE(value);
 
   if (head == nullptr) {
     head = tail = new_el;
@@ -326,7 +326,7 @@ void list<T>::pop_back() {
   if (head == nullptr)
     throw std::out_of_range("list::pop_back(): list is empty");
 
-  NODE* old_tail = tail;
+  NODE *old_tail = tail;
   if (head == tail) {
     head = tail = nullptr;
   } else {
@@ -342,7 +342,7 @@ void list<T>::push_front(const_reference value) {
   if (size_list >= max_size())
     throw std::length_error("list::push_front(): max_size exceeded");
 
-  NODE* new_el = new NODE(value);
+  NODE *new_el = new NODE(value);
 
   if (head == nullptr) {
     head = tail = new_el;
@@ -360,7 +360,7 @@ void list<T>::pop_front() {
   if (head == nullptr)
     throw std::out_of_range("list::pop_front(): list is empty");
 
-  NODE* old_head = head;
+  NODE *old_head = head;
   if (head == tail) {
     head = tail = nullptr;
   } else {
@@ -372,9 +372,9 @@ void list<T>::pop_front() {
 }
 
 template <typename T>
-void list<T>::swap(list& other) {
-  NODE* tmp_head = other.head;
-  NODE* tmp_tail = other.tail;
+void list<T>::swap(list &other) {
+  NODE *tmp_head = other.head;
+  NODE *tmp_tail = other.tail;
   size_type tmp_size = other.size_list;
   other.head = this->head;
   other.tail = this->tail;
@@ -385,13 +385,13 @@ void list<T>::swap(list& other) {
 }
 
 template <typename T>
-void list<T>::merge(list& other) {
+void list<T>::merge(list &other) {
   if (this == &other || other.empty()) return;
 
-  NODE* curr = head;
+  NODE *curr = head;
 
   while (other.head) {
-    NODE* curr_other = other.head;
+    NODE *curr_other = other.head;
     other.head = curr_other->next;
     if (curr_other->next)
       curr_other->next->prev = nullptr;
@@ -413,7 +413,7 @@ void list<T>::merge(list& other) {
       } else
         head = tail = curr_other;
     } else {
-      NODE* prev = curr->prev;
+      NODE *prev = curr->prev;
 
       curr_other->next = curr;
       curr_other->prev = prev;
@@ -430,13 +430,13 @@ void list<T>::merge(list& other) {
 }
 
 template <typename T>
-void list<T>::splice(const_iterator pos, list& other) {
+void list<T>::splice(const_iterator pos, list &other) {
   if (this == &other || other.empty()) return;
 
-  NODE* curr = pos.it;
+  NODE *curr = pos.it;
 
   while (other.head) {
-    NODE* curr_other = other.head;
+    NODE *curr_other = other.head;
     other.head = curr_other->next;
     if (curr_other->next)
       curr_other->next->prev = nullptr;
@@ -457,7 +457,7 @@ void list<T>::splice(const_iterator pos, list& other) {
       } else
         head = tail = curr_other;
     } else {
-      NODE* prev = curr->prev;
+      NODE *prev = curr->prev;
 
       curr_other->next = curr;
       curr_other->prev = prev;
@@ -474,20 +474,20 @@ void list<T>::splice(const_iterator pos, list& other) {
 }
 
 template <typename T>
-void list<T>::splice(const_iterator pos, list& other, const_iterator first,
+void list<T>::splice(const_iterator pos, list &other, const_iterator first,
                      const_iterator last) {
   if (other.empty() || first == last) return;
   if (this == &other) return;
 
-  NODE* first_node = first.it;
-  NODE* after_last = last.it;
+  NODE *first_node = first.it;
+  NODE *after_last = last.it;
   if (first_node == nullptr) return;
 
-  NODE* last_moved = (after_last != nullptr) ? after_last->prev : other.tail;
-  NODE* before_first = first_node->prev;
+  NODE *last_moved = (after_last != nullptr) ? after_last->prev : other.tail;
+  NODE *before_first = first_node->prev;
 
   size_type moved = 0;
-  for (NODE* n = first_node; n != after_last; n = n->next) {
+  for (NODE *n = first_node; n != after_last; n = n->next) {
     ++moved;
   }
 
@@ -501,7 +501,7 @@ void list<T>::splice(const_iterator pos, list& other, const_iterator first,
   else
     other.tail = before_first;
 
-  NODE* pos_node = pos.it;
+  NODE *pos_node = pos.it;
   if (pos_node == nullptr) {
     if (tail) {
       tail->next = first_node;
@@ -513,7 +513,7 @@ void list<T>::splice(const_iterator pos, list& other, const_iterator first,
     tail = last_moved;
     last_moved->next = nullptr;
   } else {
-    NODE* before_pos = pos_node->prev;
+    NODE *before_pos = pos_node->prev;
     if (before_pos)
       before_pos->next = first_node;
     else
@@ -532,14 +532,14 @@ template <typename T>
 void list<T>::reverse() {
   if (head == nullptr || head == tail) return;
 
-  NODE* curr = head;
+  NODE *curr = head;
   while (curr) {
-    NODE* tmp = curr->next;
+    NODE *tmp = curr->next;
     curr->next = curr->prev;
     curr->prev = tmp;
     curr = tmp;
   }
-  NODE* tmp = head;
+  NODE *tmp = head;
   head = tail;
   tail = tmp;
 }
@@ -569,9 +569,9 @@ void list<T>::sort() {
   list<T> left;
   list<T> right;
 
-  const list<T>& cleft = left;
-  const list<T>& cright = right;
-  const list<T>& cthis = *this;
+  const list<T> &cleft = left;
+  const list<T> &cright = right;
+  const list<T> &cthis = *this;
 
   const_iterator left_end = cthis.begin();
   for (size_type steps = 0; steps != size() / 2; steps++) left_end++;
@@ -589,7 +589,7 @@ void list<T>::sort() {
 template <typename T>
 template <typename... Args>
 typename list<T>::iterator list<T>::insert_many(const_iterator pos,
-                                                Args&&... args) {
+                                                Args &&...args) {
   iterator it(pos.it, this);
   iterator first = it;
   bool inserted = false;
@@ -611,13 +611,13 @@ typename list<T>::iterator list<T>::insert_many(const_iterator pos,
 
 template <typename T>
 template <typename... Args>
-void list<T>::insert_many_back(Args&&... args) {
+void list<T>::insert_many_back(Args &&...args) {
   (push_back(std::forward<Args>(args)), ...);
 }
 
 template <typename T>
 template <typename... Args>
-void list<T>::insert_many_front(Args&&... args) {
+void list<T>::insert_many_front(Args &&...args) {
   (push_front(std::forward<Args>(args)), ...);
 }
 

@@ -6,7 +6,7 @@
 
 namespace {
 
-void ExpectVectorEq(s21::vector<int>& v, std::initializer_list<int> expected) {
+void ExpectVectorEq(s21::vector<int> &v, std::initializer_list<int> expected) {
   auto it_v = v.begin();
   auto it_e = expected.begin();
   while (it_v != v.end() && it_e != expected.end()) {
@@ -130,7 +130,7 @@ TEST(VectorAccess, FrontBackThrowOnEmpty) {
 // Тест на data(): указатель должен быть валиден и вести к внутреннему массиву.
 TEST(VectorAccess, DataPointer) {
   s21::vector<int> v{1, 2, 3};
-  int* p = v.data();
+  int *p = v.data();
   ASSERT_NE(p, nullptr);
   EXPECT_EQ(p[0], 1);
   EXPECT_EQ(p[2], 3);
@@ -168,7 +168,7 @@ TEST(VectorIterators, IteratorOps) {
 // Тест const_iterator операций чтения, ++ и постинкремента.
 TEST(VectorIterators, ConstIteratorOps) {
   s21::vector<int> v{3, 4, 5};
-  const s21::vector<int>& cv = v;
+  const s21::vector<int> &cv = v;
   auto it = cv.begin();
   EXPECT_EQ(*it, 3);
   ++it;
@@ -493,7 +493,7 @@ TEST(VectorModifiers, SwapEmptyWithEmpty) {
   EXPECT_TRUE(b.empty());
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

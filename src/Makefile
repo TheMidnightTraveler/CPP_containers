@@ -50,7 +50,11 @@ clean:
 
 format:
 	@cp ../materials/linters/.clang-format .
-	@for dir in $(ALL_DIRS); do clang-format -i $$dir/*.cpp; clang-format -i $$dir/*.h; done
+	@for dir in $(ALL_DIRS); do \
+		clang-format -i $$dir/*.cpp; \
+		clang-format -i $$dir/*.h; \
+		clang-format -i $$dir/*.tpp; \
+	done
 	@rm -f .clang-format
 
 leaks: _build_tests

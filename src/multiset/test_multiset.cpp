@@ -251,7 +251,7 @@ TEST(multiset, insert_many) {
   EXPECT_EQ(*s21ms.find(6), 6);
 }
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
 }

@@ -11,23 +11,23 @@
 namespace s21 {
 
 template <typename T>
-vector<T>::iterator::iterator(T* ptr) : it(ptr){};
+vector<T>::iterator::iterator(T *ptr) : it(ptr){};
 
 template <typename T>
-vector<T>::iterator::iterator(const T* ptr) : it(const_cast<T*>(ptr)){};
+vector<T>::iterator::iterator(const T *ptr) : it(const_cast<T *>(ptr)){};
 
 template <typename T>
-T& vector<T>::iterator::operator*() {
+T &vector<T>::iterator::operator*() {
   return *it;
 }
 
 template <typename T>
-T* vector<T>::iterator::operator->() {
+T *vector<T>::iterator::operator->() {
   return it;
 }
 
 template <typename T>
-typename vector<T>::iterator& vector<T>::iterator::operator++() {
+typename vector<T>::iterator &vector<T>::iterator::operator++() {
   ++it;
   return *this;
 }
@@ -40,7 +40,7 @@ typename vector<T>::iterator vector<T>::iterator::operator++(int) {
 }
 
 template <typename T>
-typename vector<T>::iterator& vector<T>::iterator::operator--() {
+typename vector<T>::iterator &vector<T>::iterator::operator--() {
   --it;
   return *this;
 }
@@ -54,35 +54,35 @@ typename vector<T>::iterator vector<T>::iterator::operator--(int) {
 
 template <typename T>
 bool vector<T>::iterator::operator==(
-    const typename vector<T>::iterator& other) const {
+    const typename vector<T>::iterator &other) const {
   return it == other.it;
 }
 
 template <typename T>
 bool vector<T>::iterator::operator!=(
-    const typename vector<T>::iterator& other) const {
+    const typename vector<T>::iterator &other) const {
   return it != other.it;
 }
 
 template <typename T>
-vector<T>::const_iterator::const_iterator(const T* ptr) : it(ptr){};
+vector<T>::const_iterator::const_iterator(const T *ptr) : it(ptr){};
 
 template <typename T>
-vector<T>::const_iterator::const_iterator(const iterator& other)
+vector<T>::const_iterator::const_iterator(const iterator &other)
     : it(other.it){};
 
 template <typename T>
-const T& vector<T>::const_iterator::operator*() const {
+const T &vector<T>::const_iterator::operator*() const {
   return *it;
 }
 
 template <typename T>
-const T* vector<T>::const_iterator::operator->() const {
+const T *vector<T>::const_iterator::operator->() const {
   return it;
 }
 
 template <typename T>
-typename vector<T>::const_iterator& vector<T>::const_iterator::operator++() {
+typename vector<T>::const_iterator &vector<T>::const_iterator::operator++() {
   ++it;
   return *this;
 }
@@ -95,7 +95,7 @@ typename vector<T>::const_iterator vector<T>::const_iterator::operator++(int) {
 }
 
 template <typename T>
-typename vector<T>::const_iterator& vector<T>::const_iterator::operator--() {
+typename vector<T>::const_iterator &vector<T>::const_iterator::operator--() {
   --it;
   return *this;
 }
@@ -109,13 +109,13 @@ typename vector<T>::const_iterator vector<T>::const_iterator::operator--(int) {
 
 template <typename T>
 bool vector<T>::const_iterator::operator==(
-    const typename vector<T>::const_iterator& other) const {
+    const typename vector<T>::const_iterator &other) const {
   return it == other.it;
 }
 
 template <typename T>
 bool vector<T>::const_iterator::operator!=(
-    const typename vector<T>::const_iterator& other) const {
+    const typename vector<T>::const_iterator &other) const {
   return it != other.it;
 }
 
@@ -150,17 +150,17 @@ vector<T>::vector(size_type n)
       capacity_vector(n){};
 
 template <typename T>
-vector<T>::vector(std::initializer_list<value_type> const& items) : vector() {
-  for (const auto& x : items) push_back(x);
+vector<T>::vector(std::initializer_list<value_type> const &items) : vector() {
+  for (const auto &x : items) push_back(x);
 };
 
 template <typename T>
-vector<T>::vector(const vector& v) : vector() {
+vector<T>::vector(const vector &v) : vector() {
   for (auto x = v.begin(); x != v.end(); x++) push_back(*x);
 };
 
 template <typename T>
-vector<T>::vector(vector&& v) noexcept
+vector<T>::vector(vector &&v) noexcept
     : data_vector(v.data_vector),
       size_vector(v.size_vector),
       capacity_vector(v.capacity_vector) {
@@ -170,7 +170,7 @@ vector<T>::vector(vector&& v) noexcept
 };
 
 template <typename T>
-vector<T>& vector<T>::operator=(vector&& v) noexcept {
+vector<T> &vector<T>::operator=(vector &&v) noexcept {
   if (this != &v) {
     clear();
     data_vector = v.data_vector;
@@ -215,7 +215,7 @@ typename vector<T>::const_reference vector<T>::back() const {
 }
 
 template <typename T>
-T* vector<T>::data() {
+T *vector<T>::data() {
   return data_vector;
 }
 
@@ -239,7 +239,7 @@ void vector<T>::reserve(size_type size) {
   if (size > max_size())
     throw std::length_error("vector::reserve(): new capacity exceeds max_size");
   if (size <= capacity_vector) return;
-  T* new_data = new T[size]();
+  T *new_data = new T[size]();
 
   for (size_type i = 0; i < size_vector; i++) new_data[i] = data_vector[i];
 
@@ -261,7 +261,7 @@ void vector<T>::shrink_to_fit() {
     return;
   }
 
-  T* new_data = new T[size_vector]();
+  T *new_data = new T[size_vector]();
   for (size_type i = 0; i < size_vector; i++) new_data[i] = data_vector[i];
   delete[] data_vector;
   data_vector = new_data;
@@ -355,8 +355,8 @@ void vector<T>::pop_back() {
 }
 
 template <typename T>
-void vector<T>::swap(vector& other) {
-  T* tmp_data = data_vector;
+void vector<T>::swap(vector &other) {
+  T *tmp_data = data_vector;
   data_vector = other.data_vector;
   other.data_vector = tmp_data;
 
@@ -372,7 +372,7 @@ void vector<T>::swap(vector& other) {
 template <typename T>
 template <typename... Args>
 typename vector<T>::iterator vector<T>::insert_many(const_iterator pos,
-                                                    Args&&... args) {
+                                                    Args &&...args) {
   iterator original_pos(pos.it);
 
   if (sizeof...(Args) == 0) {
@@ -398,7 +398,7 @@ typename vector<T>::iterator vector<T>::insert_many(const_iterator pos,
 
 template <typename T>
 template <typename... Args>
-void vector<T>::insert_many_back(Args&&... args) {
+void vector<T>::insert_many_back(Args &&...args) {
   value_type tmp[] = {value_type{std::forward<Args>(args)}...};
   for (size_type i = 0; i < sizeof...(Args); ++i) {
     push_back(tmp[i]);
